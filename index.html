@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Viajero Hostels · Portfolio Scorecard · Q1 2026</title>
+<link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap' rel='stylesheet'>
+<style>
+:root{--orange:#F04B24;--orange-l:#FDE8E3;--ok:#1A9E6E;--ok-l:#E8F5F0;--warn:#D07A10;--warn-l:#FDF3E3;--alert:#C0392B;--alert-l:#FDECEA;--co:#1565C0;--mx:#1A9E6E;--pe:#D07A10;--mi:#7C3AED;--gray:#585856;--gray-l:#F6F5F3;--gray-m:#E8E7E4;--gray-d:#333332;--black:#111110;--white:#FFFFFF;--bd:#E0DDD8;--font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;--shadow:0 1px 4px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);font-size:15px;color:var(--black);background:#F4F2EF;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+/* TOPBAR */
+.topbar{background:var(--white);border-bottom:3px solid var(--orange);padding:0 24px;display:flex;align-items:center;gap:20px;height:54px;flex-shrink:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tb-brand h1{font-size:16px;font-weight:900;letter-spacing:-.3px;color:var(--black)}
+.tb-brand h1 span{color:var(--orange)}
+.tb-brand p{font-size:11px;color:var(--gray);margin-top:1px;letter-spacing:.3px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bdg{display:inline-flex;align-items:center;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.bdg-or{background:var(--orange);color:var(--white)}
+.bdg-out{background:transparent;border:1.5px solid var(--bd);color:var(--gray)}
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden}
+/* SIDEBAR */
+.sidebar{width:240px;background:var(--white);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.sb-filters{padding:14px 16px 10px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.fl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.fg{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+.fb{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:13px;font-weight:500;color:var(--gray);transition:all .13s;user-select:none;border:none;background:none;width:100%;font-family:var(--font)}
+.fb:hover{background:var(--gray-l)}
+.fb.active{background:var(--gray-l);font-weight:600;color:var(--black)}
+.fb .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.fc{margin-left:auto;font-size:10px;font-weight:700;color:var(--orange)}
+.sb-kpis{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.sb-kpi{background:var(--gray-l);border-radius:5px;padding:7px 8px;text-align:center}
+.sb-kpi .skl{font-size:8px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+.sb-kpi .skv{font-size:14px;font-weight:900}
+.sb-kpi.sq-active{border:2px solid var(--orange);background:var(--orange-l)}
+.pr.highlighted{background:var(--orange-l);font-weight:700}
+.dt thead th{cursor:pointer;user-select:none;position:relative}
+.dt thead th:hover{color:var(--orange)}
+.dt thead th .srt{font-size:8px;color:#ccc;margin-left:2px}
+.dt thead th.sorted .srt{color:var(--orange)}
+.dt thead th.srt-asc .srt::after{content:'▲'}
+.dt thead th.srt-desc .srt::after{content:'▼'}
+.dt thead th:not(.sorted) .srt::after{content:'↕'}
+.sw{padding:10px 14px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.si{width:100%;padding:7px 10px;border:1.5px solid var(--bd);border-radius:5px;font-family:var(--font);font-size:12px;color:var(--black);outline:none;transition:border-color .13s}
+.si:focus{border-color:var(--orange)}
+.pl{flex:1;overflow-y:auto;padding:8px 10px}
+.pl::-webkit-scrollbar{width:4px}.pl::-webkit-scrollbar-thumb{background:var(--gray-m);border-radius:2px}
+.rh{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:4px;cursor:pointer;margin-bottom:2px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;user-select:none}
+.rh:hover{background:var(--gray-l)}
+.rh-arrow{font-size:9px;color:var(--gray);transition:transform .2s;margin-left:auto}
+.rps{overflow:hidden;transition:max-height .25s;max-height:500px}
+.rps.collapsed{max-height:0}
+.pr{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 20px;border-radius:4px;cursor:pointer;font-size:13px;transition:all .12s;border:none;background:none;width:100%;font-family:var(--font);text-align:left}
+.pr:hover{background:var(--gray-l)}
+.pr.active{background:var(--orange-l)}
+.pq{font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px}
+.pq.tp{background:var(--ok-l);color:var(--ok)}.pq.ot{background:#DBEAFE;color:#1565C0}.pq.wa{background:var(--warn-l);color:var(--warn)}.pq.ar{background:var(--alert-l);color:var(--alert)}
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.main-tabs{background:var(--white);border-bottom:2px solid var(--bd);display:flex;padding:0 24px;gap:0;flex-shrink:0}
+.mt{padding:14px 18px 12px;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .13s;white-space:nowrap;letter-spacing:.2px;user-select:none}
+.mt:hover{color:var(--black)}
+.mt.active{color:var(--orange);border-bottom-color:var(--orange);font-weight:700}
+.content{flex:1;overflow-y:auto;padding:20px 24px}
+.content.cockpit-active{padding:0;overflow-y:auto}
+.content.cockpit-active>.tab-panel{display:none}
+.content.cockpit-active>.tab-panel.active{display:block}
+.content::-webkit-scrollbar{width:6px}.content::-webkit-scrollbar-thumb{background:var(--gray-m);border-radius:3px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+/* CARDS */
+.card{background:var(--white);border-radius:8px;border:1.5px solid var(--bd);padding:16px;box-shadow:var(--shadow)}
+.card.ok{border-top:3px solid var(--ok)}.card.wn{border-top:3px solid var(--warn)}.card.al{border-top:3px solid var(--alert)}.card.or{border-top:3px solid var(--orange)}
+.ct{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+.kpi-bar-compact{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.kpi-bar-compact .kt{padding:10px 12px;background:var(--white);border-radius:6px;border:1.5px solid var(--bd);border-top-width:3px}
+.kpi-bar-compact .kl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray);margin-bottom:3px}
+.kpi-bar-compact .kv{font-size:22px;font-weight:900;line-height:1}
+.kpi-bar-compact .ks{font-size:10px;color:var(--gray);margin-top:2px}
+/* KPI CARDS */
+.kpis{display:grid;gap:10px;margin-bottom:16px}
+.kpis-6{grid-template-columns:repeat(6,1fr)}.kpis-4{grid-template-columns:repeat(4,1fr)}.kpis-3{grid-template-columns:repeat(3,1fr)}
+.kt{background:var(--white);border-radius:8px;border:1.5px solid var(--bd);padding:14px;border-top-width:3px;box-shadow:var(--shadow)}
+.kt.or{border-top-color:var(--orange)}.kt.ok{border-top-color:var(--ok)}.kt.wn{border-top-color:var(--warn)}.kt.al{border-top-color:var(--alert)}.kt.bl{border-top-color:#1565C0}
+.kl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.kv{font-size:28px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.ks{font-size:12px;color:var(--gray);margin-top:4px}
+.g{color:var(--ok)}.r{color:var(--alert)}.a{color:var(--warn)}.o{color:var(--orange)}
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:6px;border:1.5px solid var(--bd)}
+.dt{width:100%;border-collapse:collapse;font-size:11px;background:var(--white)}
+.dt thead th{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);padding:8px 10px;text-align:right;border-bottom:2px solid var(--bd);background:var(--gray-l);white-space:nowrap;cursor:pointer;user-select:none}
+.dt thead th:first-child{text-align:left}
+.dt tbody td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--gray-l);vertical-align:middle}
+.dt tbody td:first-child{text-align:left}
+.dt tbody tr{cursor:pointer}.dt tbody tr:hover{background:rgba(240,75,36,.025)}
+.mono{font-family:var(--mono);font-size:13px}
+/* REGION BADGES */
+.rbg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.reg-co{background:#DBEAFE;color:#1565C0;border:1.5px solid #93C5FD}
+.reg-mx{background:#D1FAE5;color:#065F46;border:1.5px solid #6EE7B7}
+.reg-pe{background:#FEF3C7;color:#92400E;border:1.5px solid #FCD34D}
+.reg-mi{background:#EDE9FE;color:#5B21B6;border:1.5px solid #C4B5FD}
+/* QUAD BADGES */
+.qbg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700}
+.qbg.tp{background:var(--ok-l);color:var(--ok)}.qbg.ot{background:#DBEAFE;color:#1565C0}.qbg.wa{background:var(--warn-l);color:var(--warn)}.qbg.ar{background:var(--alert-l);color:var(--alert)}
+/* ═══ COCKPIT LAYOUT (V2) ═══ */
+.cockpit{display:flex;flex-direction:column;background:#F7F5F2;padding:14px 20px;gap:10px}
+.cockpit-topbar{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;flex-shrink:0}
+.cockpit-brand{display:flex;flex-direction:column;gap:1px;padding-right:14px;border-right:1.5px solid var(--bd)}
+.cockpit-brand h2{font-size:16px;font-weight:900;letter-spacing:-.3px;color:var(--black)}
+.cockpit-brand p{font-size:10px;color:var(--gray);font-weight:500}
+.cockpit-region-pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.cregion{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:18px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--gray);transition:all .15s;user-select:none}
+.cregion:hover{border-color:var(--orange);color:var(--black)}
+.cregion.active{background:var(--black);color:#fff;border-color:var(--black)}
+.cregion .dot{width:8px;height:8px;border-radius:50%}
+.cregion .cnt{font-weight:800;opacity:.7}
+.cockpit-search{position:relative;flex:0 0 220px;margin-left:auto}
+.cockpit-search input{width:100%;padding:7px 10px 7px 30px;border:1.5px solid var(--bd);border-radius:18px;font-family:var(--font);font-size:12px;outline:none;background:#fff;transition:border-color .13s}
+.cockpit-search input:focus{border-color:var(--orange)}
+.cockpit-search::before{content:'🔍';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:11px;opacity:.5}
+.cockpit-tabs{background:#fff;border-bottom:1px solid var(--bd);display:flex;padding:0 20px;gap:0;flex-shrink:0}
+.cockpit-main{display:flex;flex-direction:column;gap:10px}
+/* Top row: KPIs + quadrant distribution pills */
+.cockpit-stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 14px}
+.cockpit-stat-group{display:flex;gap:14px;padding-right:14px;border-right:1.5px solid var(--bd);align-items:center}
+.cockpit-stat-group:last-of-type{border-right:none}
+.cstat{display:flex;flex-direction:column;gap:0;line-height:1.1}
+.cstat-l{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray)}
+.cstat-v{font-size:18px;font-weight:900;color:var(--black)}
+.cstat-d{font-size:9px;font-weight:600}
+.cstat-d.g{color:var(--ok)}.cstat-d.r{color:var(--alert)}
+/* Cockpit chart is THE hero but with reasonable height */
+.cockpit-chart-wrap{position:relative;width:100%;height:640px;background:#fff;border:1.5px solid var(--bd);border-radius:10px;overflow:hidden;padding:10px;display:flex;flex-direction:column}
+.cockpit-chart-wrap svg{width:100%;flex:1;min-height:0;display:block}
+.cockpit-chart-controls{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--bd);margin-bottom:6px;flex-shrink:0}
+/* Bottom ribbon: horizontal property list */
+.cockpit-bottom{margin-top:10px;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 14px;flex-shrink:0;max-height:100px;display:flex;flex-direction:column;gap:6px}
+.cockpit-bottom-title{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray);display:flex;justify-content:space-between;align-items:center}
+.cockpit-prop-ribbon{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.cockpit-prop-ribbon::-webkit-scrollbar{height:4px}.cockpit-prop-ribbon::-webkit-scrollbar-thumb{background:var(--gray-m);border-radius:2px}
+.cprop{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:var(--gray-l);border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;transition:all .13s;white-space:nowrap;flex-shrink:0;border:1.5px solid transparent}
+.cprop:hover{background:var(--bd);transform:translateY(-1px)}
+.cprop.highlighted{background:var(--orange);color:#fff;border-color:var(--orange)}
+.cprop .cpr-dot{width:6px;height:6px;border-radius:50%}
+.cprop .cpr-score{font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px;background:#fff}
+.cprop.highlighted .cpr-score{background:rgba(255,255,255,.25);color:#fff}
+/* Quadrant distribution pills */
+.qpill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;background:#fff;border:1.5px solid var(--bd);user-select:none}
+.qpill:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.qpill.active{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.qpill-dot{width:8px;height:8px;border-radius:50%}
+.qpill.tp{border-color:#10B981}.qpill.tp.active{background:#10B981;color:#fff}.qpill.tp .qpill-dot{background:#10B981}.qpill.tp.active .qpill-dot{background:#fff}
+.qpill.ot{border-color:#1565C0}.qpill.ot.active{background:#1565C0;color:#fff}.qpill.ot .qpill-dot{background:#1565C0}.qpill.ot.active .qpill-dot{background:#fff}
+.qpill.wa{border-color:#D07A10}.qpill.wa.active{background:#D07A10;color:#fff}.qpill.wa .qpill-dot{background:#D07A10}.qpill.wa.active .qpill-dot{background:#fff}
+.qpill.ar{border-color:#C0392B}.qpill.ar.active{background:#C0392B;color:#fff}.qpill.ar .qpill-dot{background:#C0392B}.qpill.ar.active .qpill-dot{background:#fff}
+/* Inline score KPIs */
+.skpi{display:flex;flex-direction:column;align-items:flex-start;padding:0 14px;border-left:1px solid var(--bd);line-height:1.2}
+.skpi:first-child{border-left:none}
+.skpi .sl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray)}
+.skpi .sv{font-size:18px;font-weight:900;color:var(--black)}
+.skpi .sd{font-size:9px;font-weight:600;margin-top:1px}
+.chart-wrap svg{width:100%;height:100%;display:block}
+.bubble{cursor:pointer;transition:opacity .25s ease}
+.bubble-circle{transition:r .2s ease}
+.bubble-label{font-size:11px;font-weight:600;fill:#1B2A4A;pointer-events:none;user-select:none;font-family:var(--font)}
+.bubble.dimmed{opacity:.15}
+.bubble.highlight .bubble-label{font-weight:700;font-size:12px}
+.quadrant-label-svg{font-size:11px;font-weight:700;letter-spacing:1.5px;fill:#B8B8B8;text-transform:uppercase;font-family:var(--font)}
+.quadrant-label-svg.tp{fill:#10B981}
+.axis-label-svg{font-size:11px;font-weight:600;fill:#888;font-family:var(--font)}
+.tick-label-svg{font-size:10px;fill:#999;font-family:var(--font)}
+.grid-line{stroke:#F0F0EC;stroke-width:.5}
+.divider-line{stroke:#E8563A;stroke-width:1;stroke-dasharray:6,4;opacity:.45}
+/* Rich tooltip card */
+.tooltip{position:absolute;pointer-events:none;background:#4A4A4A;color:#fff;padding:14px 18px;border-radius:10px;font-size:12px;line-height:1.5;opacity:0;transition:opacity .12s;z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:240px}
+.tooltip.visible{opacity:1}
+.tt-hdr{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px;margin-bottom:8px}
+.tt-name{font-weight:800;font-size:15px;color:#fff}
+.tt-ops{font-size:11px;color:rgba(255,255,255,.55);font-weight:600}
+.tt-row{display:flex;justify-content:space-between;gap:20px;padding:3px 0;font-size:12px}
+.tt-label{color:rgba(255,255,255,.65);font-weight:500}
+.tt-val{font-weight:700;color:#fff}
+.tt-val.g{color:#6EE7B7}.tt-val.r{color:#FCA5A5}.tt-val.a{color:#FCD34D}
+.legend{display:flex;gap:20px;justify-content:flex-start;margin:16px 0 4px;padding-top:14px;border-top:1px solid #F0F0EC}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#666;font-weight:500;cursor:pointer;transition:opacity .15s}
+.legend-item.muted{opacity:.35}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+/* TABS ROW */
+.tabs-row{display:flex;background:var(--gray-l);border-radius:6px;padding:3px;margin-bottom:14px;width:fit-content}
+.tab-btn{padding:7px 16px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;color:var(--gray);transition:.15s;user-select:none;border:none;background:none;font-family:var(--font)}
+.tab-btn.active{background:var(--white);color:var(--black);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.tab-btn:hover:not(.active){color:var(--black)}
+.tab-btn.mv{color:var(--orange)}.tab-btn.mv.active{color:var(--orange)}
+/* MOVEMENT */
+.mv-info{background:var(--orange-l);border:1px solid rgba(240,75,36,.15);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:var(--gray);display:flex;align-items:center;gap:8px}
+.mv-sel{padding:6px 12px;border:1.5px solid var(--bd);border-radius:5px;font-family:var(--font);font-size:12px;background:var(--white);cursor:pointer}
+/* PROPERTY DRAWER */
+.pd-overlay{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:998;pointer-events:none;transition:background .28s}
+.pd-overlay.open{background:rgba(0,0,0,.22);pointer-events:all}
+.prop-drawer{position:fixed;top:0;right:-560px;width:540px;height:100vh;background:var(--white);border-left:2px solid var(--orange);box-shadow:-6px 0 32px rgba(0,0,0,.18);z-index:999;transition:right .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.prop-drawer.open{right:0}
+.pd-hdr{background:var(--orange);padding:14px 16px;flex-shrink:0}
+.pd-hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pd-name{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.3px;flex:1}
+.pd-close{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:14px;cursor:pointer;padding:5px 11px;border-radius:4px;font-weight:700;transition:background .13s}
+.pd-close:hover{background:rgba(255,255,255,.35)}
+.pd-tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.pd-body{flex:1;overflow-y:auto;padding:14px 16px}
+.pd-body::-webkit-scrollbar{width:4px}.pd-body::-webkit-scrollbar-thumb{background:var(--gray-m);border-radius:2px}
+.pd-section-t{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bd)}
+.pd-kpi{background:var(--gray-l);border-radius:6px;padding:10px;border-top:2px solid var(--bd)}
+.pd-kpi-l{font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pd-kpi-v{font-size:18px;font-weight:900;color:var(--black);line-height:1}
+.pd-kpi-s{font-size:10px;color:var(--gray);margin-top:3px}
+.pd-footer{padding:10px 16px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:10px;color:var(--gray);flex-shrink:0;background:var(--gray-l)}
+.pd-bar{height:6px;background:var(--gray-m);border-radius:3px;overflow:hidden;margin-top:4px}
+.pd-bar-fill{height:100%;border-radius:3px}
+/* MINI SCATTER */
+.mini-scatter{position:relative;width:100%;height:200px;background:var(--gray-l);border-radius:6px;overflow:hidden;margin:8px 0}
+.mini-scatter canvas{position:absolute;inset:0}
+/* REGION VIEW */
+.reg-card{background:var(--white);border-radius:8px;border:1.5px solid var(--bd);overflow:hidden;box-shadow:var(--shadow)}
+.rc-hdr{padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.rc-hdr h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.rc-body{padding:0 16px 14px}
+.rc-kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.rc-k{background:var(--gray-l);border-radius:5px;padding:8px;text-align:center}
+.rc-k .rkl{font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:var(--gray)}
+.rc-k .rkv{font-size:15px;font-weight:900;margin-top:2px}
+.rc-prop{display:flex;align-items:center;padding:4px 0;font-size:11px;cursor:pointer}
+.rc-prop:hover{color:var(--orange)}
+.rc-prop .rpn{font-weight:600;width:110px;flex-shrink:0}
+.rc-prop .rpb{flex:1;height:5px;background:var(--gray-m);border-radius:3px;margin:0 8px;overflow:hidden}
+.rc-prop .rpf{height:100%;border-radius:3px}
+.rc-prop .rpv{font-weight:700;font-size:12px;width:28px;text-align:right}
+@media(max-width:1000px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;max-height:200px;border-right:none;border-bottom:1px solid var(--bd)}.kpis-6{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="tb-brand"><h1>Viajero <span>Hostels</span></h1><p>Portfolio Scorecard · Q1 2026 · 16 KPIs · Financial 50% + Experience 50%</p></div>
+<div class="tb-right">
+<span class="bdg bdg-or" id="topPeriod">MARZO 2026</span>
+<span class="bdg bdg-out">29 Props · 4 Regiones</span>
+</div>
+</div>
+<div id="pd-overlay" class="pd-overlay" onclick="closeDrawer()"></div>
+<div id="prop-drawer" class="prop-drawer">
+<div class="pd-hdr"><div class="pd-hdr-top"><div id="pd-name" class="pd-name">—</div><button class="pd-close" onclick="closeDrawer()">✕</button></div><div id="pd-tags" class="pd-tags"></div></div>
+<div id="pd-body" class="pd-body"></div>
+<div class="pd-footer"><span>Viajero Hostels · Q1 2026</span><span onclick="closeDrawer()" style="cursor:pointer;color:var(--orange);font-weight:700">Cerrar →</span></div>
+</div>
+<!-- ═══ COCKPIT LAYOUT — Portfolio is cockpit; Region/Props keep traditional layout ═══ -->
+<div class="layout" id="mainLayout">
+<!-- Traditional sidebar (hidden on Portfolio tab, shown on Region/Props) -->
+<div class="sidebar" id="sbTraditional" style="display:none">
+<div class="sb-filters">
+<div class="fl">Región</div>
+<div class="fg">
+<button class="fb active" onclick="setReg('all',this)"><span class="dot" style="background:#111"></span>Todas<span class="fc">29</span></button>
+<button class="fb" onclick="setReg('col',this)"><span class="dot" style="background:var(--co)"></span>🇨🇴 Colombia<span class="fc">11</span></button>
+<button class="fb" onclick="setReg('mxca',this)"><span class="dot" style="background:var(--mx)"></span>🇲🇽 México & CA<span class="fc">10</span></button>
+<button class="fb" onclick="setReg('pecys',this)"><span class="dot" style="background:var(--pe)"></span>🇵🇪 Perú/Ec/Sur<span class="fc">7</span></button>
+<button class="fb" onclick="setReg('mia',this)"><span class="dot" style="background:var(--mi)"></span>🇺🇸 Miami<span class="fc">1</span></button>
+</div>
+<div class="sb-kpis" id="sbKpis"></div>
+</div>
+<div class="sw"><input class="si" type="text" placeholder="Buscar propiedad…" oninput="filterSb(this.value)"></div>
+<div class="pl" id="propList"></div>
+</div>
+<div class="main">
+<div class="main-tabs">
+<div class="mt active" onclick="goTab('portfolio',this)" style="color:var(--orange);font-weight:800">📊 Portfolio</div>
+<div class="mt" onclick="goTab('region',this)">🌎 Por Región</div>
+<div class="mt" onclick="goTab('props',this)">🏨 Propiedades</div>
+</div>
+<div class="content" id="mainContent">
+
+<!-- ═══ PORTFOLIO — COCKPIT LAYOUT (cuadrante central) ═══ -->
+<div id="tp-portfolio" class="tab-panel active" style="padding:0;margin:0">
+<div class="cockpit">
+<!-- Top bar: brand + region pills + search -->
+<div class="cockpit-topbar">
+<div class="cockpit-brand"><h2>Viajero Portfolio Scorecard</h2><p id="pTitle">Marzo 2026 · 29 propiedades · 16 KPIs</p></div>
+<div class="cockpit-region-pills" id="cRegionPills"></div>
+<div class="cockpit-search"><input type="text" placeholder="Buscar propiedad..." oninput="cFilterProps(this.value)" id="cSearchInput"></div>
+</div>
+<!-- Main grid: stats → chart (hero) → bottom ribbon -->
+<div class="cockpit-main">
+<!-- Stats row -->
+<div class="cockpit-stats" id="cockpitStats"></div>
+<!-- Chart hero -->
+<div class="cockpit-chart-wrap" id="chartBox">
+<div class="cockpit-chart-controls">
+<div class="tabs-row" id="mTabs" style="margin:0"></div>
+<div id="mvCtrl" style="display:none;align-items:center;gap:6px"><select class="mv-sel" id="mvTr"><option value="ene-feb">Ene → Feb</option><option value="feb-mar" selected>Feb → Mar</option><option value="ene-mar">Ene → Mar</option></select><button onclick="animateMovement()" style="background:var(--orange);color:#fff;border:none;padding:6px 12px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)">▶ Reproducir</button></div>
+<div style="flex:1"></div>
+<div id="mvInfo" style="display:none;font-size:10px;color:var(--gray)">🎬 Click en puntos para detalle</div>
+<div id="quadPills" style="display:flex;gap:5px"></div>
+</div>
+<svg id="chart" viewBox="0 0 1400 720" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="tooltip" id="tooltip"></div>
+</div>
+<!-- Bottom ribbon: property list horizontal -->
+<div class="cockpit-bottom">
+<div class="cockpit-bottom-title"><span id="cBottomLabel">🏨 Propiedades (click para aislar en cuadrante)</span><span id="cClearFilter" onclick="clearAllFilters()" style="display:none;cursor:pointer;color:var(--orange);font-weight:700">✕ Limpiar filtros</span></div>
+<div class="cockpit-prop-ribbon" id="cPropRibbon"></div>
+</div>
+</div>
+</div>
+</div><!-- close tp-portfolio tab-panel -->
+<!-- Hidden placeholder for sbSearch compat -->
+<div style="display:none"><input id="sbSearch" oninput="filterSb(this.value)"/></div>
+<!-- Hidden table (not shown in cockpit but needed for JS refs) -->
+<div style="display:none"><div id="tblTitle"></div><table><thead><tr id="tHead"></tr></thead><tbody id="tBody"></tbody></table></div>
+<!-- REGION -->
+<div id="tp-region" class="tab-panel">
+<div style="font-size:18px;font-weight:900;margin-bottom:4px">🌎 Performance por Región</div>
+<div style="font-size:11px;color:var(--gray);margin-bottom:14px">Click en propiedad para ver detalle completo con KPIs</div>
+<div class="tabs-row" id="rTabs"></div>
+<div class="kpis kpis-4" id="rTopKpis"></div>
+<div class="g2" id="regCards" style="margin-bottom:0"></div>
+</div>
+<!-- PROPS TABLE -->
+<div id="tp-props" class="tab-panel">
+<div style="font-size:18px;font-weight:900;margin-bottom:4px">🏨 Todas las Propiedades</div>
+<div style="font-size:11px;color:var(--gray);margin-bottom:14px">Click en cualquier fila para abrir el detalle con KPIs del Excel</div>
+<div class="tabs-row" id="pTabs"></div>
+<div class="tbl-wrap"><table class="dt"><thead><tr id="pHead"></tr></thead><tbody id="pBody"></tbody></table></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// ═══════ DATA ═══════
+const D={"enero":[{"ops":"BUE","name":"Buenos Aires","region":"pecys","fin":6.2,"exp":5.2,"total":5.7,"sem":"wa"},{"ops":"BOG","name":"Bogotá","region":"col","fin":4,"exp":4.8,"total":4.4,"sem":"wa"},{"ops":"CLO","name":"Cali","region":"col","fin":7,"exp":5.8,"total":6.4,"sem":"ot"},{"ops":"CTG","name":"Cartagena","region":"col","fin":5.8,"exp":4.9,"total":5.35,"sem":"wa"},{"ops":"GET","name":"Getsemaní","region":"col","fin":6.2,"exp":5.5,"total":5.85,"sem":"wa"},{"ops":"GUA","name":"Guatapé","region":"col","fin":4.7,"exp":2.6,"total":3.65,"sem":"ar"},{"ops":"MDE","name":"Medellín","region":"col","fin":4.5,"exp":5.2,"total":4.85,"sem":"wa"},{"ops":"SAL","name":"Salento","region":"col","fin":7.8,"exp":8.5,"total":8.15,"sem":"tp"},{"ops":"ADR","name":"San Andrés","region":"col","fin":7.95,"exp":4.3,"total":6.12,"sem":"ot"},{"ops":"SMR","name":"Santa Marta","region":"col","fin":2.9,"exp":5.4,"total":4.15,"sem":"wa"},{"ops":"TAY","name":"Tayrona","region":"col","fin":5.15,"exp":4.5,"total":4.83,"sem":"wa"},{"ops":"LFO","name":"La Fortuna","region":"mxca","fin":8.2,"exp":8.5,"total":8.35,"sem":"tp"},{"ops":"SJO","name":"San José","region":"mxca","fin":4.85,"exp":8.4,"total":6.62,"sem":"ot"},{"ops":"UIO","name":"Quito","region":"pecys","fin":7.7,"exp":5.37,"total":6.54,"sem":"ot"},{"ops":"BAC","name":"Bacalar","region":"mxca","fin":7.45,"exp":8.24,"total":7.84,"sem":"tp"},{"ops":"CDMX","name":"Cd. de México","region":"mxca","fin":5.9,"exp":4.7,"total":5.3,"sem":"wa"},{"ops":"OAX","name":"Oaxaca","region":"mxca","fin":6.25,"exp":5.9,"total":6.08,"sem":"wa"},{"ops":"PES","name":"Pto. Escondido","region":"mxca","fin":9,"exp":8.9,"total":8.95,"sem":"tp"},{"ops":"SAY","name":"Sayulita","region":"mxca","fin":1.4,"exp":8.9,"total":5.15,"sem":"ot"},{"ops":"PAN","name":"Casco Viejo","region":"mxca","fin":9.1,"exp":6.5,"total":7.8,"sem":"tp"},{"ops":"ARE","name":"Arequipa","region":"pecys","fin":8.55,"exp":7.6,"total":8.07,"sem":"tp"},{"ops":"CUS","name":"Cusco","region":"pecys","fin":6.6,"exp":6.1,"total":6.35,"sem":"ot"},{"ops":"HUA","name":"Huacachina","region":"pecys","fin":4.55,"exp":7.7,"total":6.12,"sem":"ot"},{"ops":"LIM","name":"Lima","region":"pecys","fin":10,"exp":8,"total":9,"sem":"tp"},{"ops":"PAR","name":"Paracas","region":"pecys","fin":9.9,"exp":6.3,"total":8.1,"sem":"ot"},{"ops":"COL","name":"Colonia B&B","region":"pecys","fin":4.65,"exp":6.71,"total":5.68,"sem":"ot"},{"ops":"CLU","name":"Col. Uruguay","region":"pecys","fin":7.55,"exp":7.12,"total":7.34,"sem":"tp"},{"ops":"MVD","name":"Montevideo","region":"pecys","fin":1.35,"exp":3.12,"total":2.24,"sem":"ar"},{"ops":"MIA","name":"Miami","region":"mia","fin":9.14,"exp":4.4,"total":6.77,"sem":"ot"}],"febrero":[{"ops":"BUE","name":"Buenos Aires","region":"pecys","fin":5.85,"exp":6.5,"total":6.18,"sem":"ot"},{"ops":"BOG","name":"Bogotá","region":"col","fin":4.25,"exp":3.2,"total":3.73,"sem":"ar"},{"ops":"CLO","name":"Cali","region":"col","fin":8.6,"exp":7.6,"total":8.1,"sem":"tp"},{"ops":"CTG","name":"Cartagena","region":"col","fin":6.65,"exp":5.5,"total":6.08,"sem":"ot"},{"ops":"GET","name":"Getsemaní","region":"col","fin":8.4,"exp":5,"total":6.7,"sem":"ot"},{"ops":"GUA","name":"Guatapé","region":"col","fin":4.05,"exp":3.8,"total":3.92,"sem":"ar"},{"ops":"MDE","name":"Medellín","region":"col","fin":3.4,"exp":6.8,"total":5.1,"sem":"ot"},{"ops":"SAL","name":"Salento","region":"col","fin":5.9,"exp":8.3,"total":7.1,"sem":"ot"},{"ops":"ADR","name":"San Andrés","region":"col","fin":8.65,"exp":3.5,"total":6.07,"sem":"ot"},{"ops":"SMR","name":"Santa Marta","region":"col","fin":4.75,"exp":7.0,"total":5.88,"sem":"ot"},{"ops":"TAY","name":"Tayrona","region":"col","fin":2,"exp":3.8,"total":2.9,"sem":"ar"},{"ops":"LFO","name":"La Fortuna","region":"mxca","fin":8.6,"exp":6.4,"total":7.5,"sem":"ot"},{"ops":"SJO","name":"San José","region":"mxca","fin":1,"exp":9.7,"total":5.35,"sem":"ot"},{"ops":"UIO","name":"Quito","region":"pecys","fin":6.05,"exp":5.37,"total":5.71,"sem":"wa"},{"ops":"BAC","name":"Bacalar","region":"mxca","fin":8.15,"exp":8.24,"total":8.19,"sem":"tp"},{"ops":"CDMX","name":"Cd. de México","region":"mxca","fin":4.55,"exp":4.3,"total":4.43,"sem":"wa"},{"ops":"OAX","name":"Oaxaca","region":"mxca","fin":8,"exp":6,"total":7,"sem":"ot"},{"ops":"PES","name":"Pto. Escondido","region":"mxca","fin":7.9,"exp":7.5,"total":7.7,"sem":"tp"},{"ops":"SAY","name":"Sayulita","region":"mxca","fin":6.35,"exp":9.7,"total":8.03,"sem":"ot"},{"ops":"PAN","name":"Casco Viejo","region":"mxca","fin":6.67,"exp":5.7,"total":6.18,"sem":"ot"},{"ops":"ARE","name":"Arequipa","region":"pecys","fin":2.95,"exp":7.6,"total":5.27,"sem":"ot"},{"ops":"CUS","name":"Cusco","region":"pecys","fin":3.45,"exp":8.1,"total":5.78,"sem":"ot"},{"ops":"HUA","name":"Huacachina","region":"pecys","fin":3.45,"exp":7.2,"total":5.33,"sem":"ot"},{"ops":"LIM","name":"Lima","region":"pecys","fin":9.8,"exp":6.1,"total":7.95,"sem":"ot"},{"ops":"PAR","name":"Paracas","region":"pecys","fin":6.95,"exp":5.4,"total":6.18,"sem":"ot"},{"ops":"COL","name":"Colonia B&B","region":"pecys","fin":1.05,"exp":7.86,"total":4.45,"sem":"wa"},{"ops":"CLU","name":"Col. Uruguay","region":"pecys","fin":4.15,"exp":6.37,"total":5.26,"sem":"wa"},{"ops":"MVD","name":"Montevideo","region":"pecys","fin":2.1,"exp":4.12,"total":3.11,"sem":"ar"},{"ops":"MIA","name":"Miami","region":"mia","fin":8.79,"exp":4.4,"total":6.59,"sem":"ot"}],"marzo":[{"ops":"BUE","name":"Buenos Aires","region":"pecys","fin":2.35,"exp":5.62,"total":3.99,"sem":"ar"},{"ops":"BOG","name":"Bogotá","region":"col","fin":1.6,"exp":3.3,"total":2.45,"sem":"ar"},{"ops":"CLO","name":"Cali","region":"col","fin":8.2,"exp":5.3,"total":6.75,"sem":"ot"},{"ops":"CTG","name":"Cartagena","region":"col","fin":5.5,"exp":4.1,"total":4.8,"sem":"wa"},{"ops":"GET","name":"Getsemaní","region":"col","fin":8.15,"exp":5.4,"total":6.78,"sem":"ot"},{"ops":"GUA","name":"Guatapé","region":"col","fin":3.7,"exp":5,"total":4.35,"sem":"wa"},{"ops":"MDE","name":"Medellín","region":"col","fin":4.25,"exp":5.9,"total":5.07,"sem":"wa"},{"ops":"SAL","name":"Salento","region":"col","fin":8.6,"exp":8.5,"total":8.55,"sem":"tp"},{"ops":"ADR","name":"San Andrés","region":"col","fin":9.8,"exp":3.88,"total":6.84,"sem":"ot"},{"ops":"SMR","name":"Santa Marta","region":"col","fin":1.75,"exp":6.8,"total":4.28,"sem":"wa"},{"ops":"TAY","name":"Tayrona","region":"col","fin":3.4,"exp":3.8,"total":3.6,"sem":"ar"},{"ops":"LFO","name":"La Fortuna","region":"mxca","fin":9.05,"exp":7.8,"total":8.43,"sem":"tp"},{"ops":"SJO","name":"San José","region":"mxca","fin":1.95,"exp":9.7,"total":5.82,"sem":"ot"},{"ops":"UIO","name":"Quito","region":"pecys","fin":2.45,"exp":6.25,"total":4.35,"sem":"wa"},{"ops":"BAC","name":"Bacalar","region":"mxca","fin":8.5,"exp":8.24,"total":8.37,"sem":"tp"},{"ops":"CDMX","name":"Cd. de México","region":"mxca","fin":3.55,"exp":5.7,"total":4.62,"sem":"wa"},{"ops":"OAX","name":"Oaxaca","region":"mxca","fin":7.55,"exp":7,"total":7.28,"sem":"tp"},{"ops":"PES","name":"Pto. Escondido","region":"mxca","fin":7.95,"exp":7.5,"total":7.72,"sem":"tp"},{"ops":"SAY","name":"Sayulita","region":"mxca","fin":2.4,"exp":9.7,"total":6.05,"sem":"ot"},{"ops":"PAN","name":"Casco Viejo","region":"mxca","fin":7.9,"exp":6.1,"total":7,"sem":"ot"},{"ops":"ARE","name":"Arequipa","region":"pecys","fin":2.35,"exp":7.6,"total":4.97,"sem":"wa"},{"ops":"CUS","name":"Cusco","region":"pecys","fin":6.15,"exp":9.1,"total":7.62,"sem":"ot"},{"ops":"HUA","name":"Huacachina","region":"pecys","fin":3.7,"exp":7.6,"total":5.65,"sem":"ot"},{"ops":"LIM","name":"Lima","region":"pecys","fin":9.95,"exp":7.3,"total":8.62,"sem":"tp"},{"ops":"PAR","name":"Paracas","region":"pecys","fin":6.9,"exp":7.0,"total":6.95,"sem":"tp"},{"ops":"COL","name":"Colonia B&B","region":"pecys","fin":2.85,"exp":6.71,"total":4.78,"sem":"wa"},{"ops":"CLU","name":"Col. Uruguay","region":"pecys","fin":2.5,"exp":6.37,"total":4.44,"sem":"wa"},{"ops":"MVD","name":"Montevideo","region":"pecys","fin":1.85,"exp":5.12,"total":3.49,"sem":"ar"},{"ops":"MIA","name":"Miami","region":"mia","fin":9.43,"exp":5.6,"total":7.51,"sem":"ot"}],"q1":[{"ops":"BUE","name":"Buenos Aires","region":"pecys","fin":4.8,"exp":5.77,"total":5.29,"sem":"wa"},{"ops":"BOG","name":"Bogotá","region":"col","fin":3.28,"exp":3.77,"total":3.53,"sem":"ar"},{"ops":"CLO","name":"Cali","region":"col","fin":7.93,"exp":6.23,"total":7.08,"sem":"ot"},{"ops":"CTG","name":"Cartagena","region":"col","fin":5.98,"exp":4.83,"total":5.41,"sem":"wa"},{"ops":"GET","name":"Getsemaní","region":"col","fin":7.58,"exp":5.3,"total":6.44,"sem":"ot"},{"ops":"GUA","name":"Guatapé","region":"col","fin":4.15,"exp":3.8,"total":3.97,"sem":"ar"},{"ops":"MDE","name":"Medellín","region":"col","fin":4.05,"exp":5.97,"total":5.01,"sem":"wa"},{"ops":"SAL","name":"Salento","region":"col","fin":7.43,"exp":8.43,"total":7.93,"sem":"tp"},{"ops":"ADR","name":"San Andrés","region":"col","fin":8.8,"exp":3.89,"total":6.35,"sem":"ot"},{"ops":"SMR","name":"Santa Marta","region":"col","fin":3.13,"exp":6.4,"total":4.77,"sem":"wa"},{"ops":"TAY","name":"Tayrona","region":"col","fin":3.52,"exp":4.03,"total":3.78,"sem":"ar"},{"ops":"LFO","name":"La Fortuna","region":"mxca","fin":8.62,"exp":7.57,"total":8.09,"sem":"tp"},{"ops":"SJO","name":"San José","region":"mxca","fin":2.6,"exp":9.27,"total":5.93,"sem":"ot"},{"ops":"UIO","name":"Quito","region":"pecys","fin":5.4,"exp":5.67,"total":5.53,"sem":"wa"},{"ops":"BAC","name":"Bacalar","region":"mxca","fin":8.03,"exp":8.24,"total":8.13,"sem":"tp"},{"ops":"CDMX","name":"Cd. de México","region":"mxca","fin":4.67,"exp":4.9,"total":4.78,"sem":"wa"},{"ops":"OAX","name":"Oaxaca","region":"mxca","fin":7.27,"exp":6.3,"total":6.78,"sem":"ot"},{"ops":"PES","name":"Pto. Escondido","region":"mxca","fin":8.28,"exp":7.97,"total":8.12,"sem":"tp"},{"ops":"SAY","name":"Sayulita","region":"mxca","fin":3.38,"exp":9.43,"total":6.41,"sem":"ot"},{"ops":"PAN","name":"Casco Viejo","region":"mxca","fin":7.89,"exp":6.1,"total":6.99,"sem":"ot"},{"ops":"ARE","name":"Arequipa","region":"pecys","fin":4.62,"exp":7.6,"total":6.11,"sem":"ot"},{"ops":"CUS","name":"Cusco","region":"pecys","fin":5.4,"exp":7.77,"total":6.58,"sem":"ot"},{"ops":"HUA","name":"Huacachina","region":"pecys","fin":3.9,"exp":7.5,"total":5.7,"sem":"ot"},{"ops":"LIM","name":"Lima","region":"pecys","fin":9.92,"exp":7.13,"total":8.52,"sem":"tp"},{"ops":"PAR","name":"Paracas","region":"pecys","fin":7.92,"exp":6.23,"total":7.08,"sem":"ot"},{"ops":"COL","name":"Colonia B&B","region":"pecys","fin":2.85,"exp":7.1,"total":4.97,"sem":"wa"},{"ops":"CLU","name":"Col. Uruguay","region":"pecys","fin":4.73,"exp":6.62,"total":5.68,"sem":"ot"},{"ops":"MVD","name":"Montevideo","region":"pecys","fin":1.77,"exp":4.12,"total":2.95,"sem":"ar"},{"ops":"MIA","name":"Miami","region":"mia","fin":9.12,"exp":4.8,"total":6.96,"sem":"ot"}]};
+const K={"enero":{"BUE":{"ebitdar":0.9536,"ebitda":0.9536,"fb_rev":0.8012,"staff":1.0955,"food_cost":0.2634,"rotacion":0.071,"bk_ytd":8.9,"hw_ytd":9.1,"eval":4.38,"revinate":79.37,"staff_bk":9.2,"staff_hw":9.6},"BOG":{"ebitdar":0.877,"ebitda":0.6486,"fb_rev":0.8849,"staff":1.4245,"food_cost":0.2741,"rotacion":0.259,"bk_ytd":8.8,"hw_ytd":9.3,"eval":4.61,"revinate":78.7,"staff_bk":9.2,"staff_hw":9.7},"CLO":{"ebitdar":1.7095,"ebitda":2.1561,"fb_rev":0.847,"staff":1.2235,"food_cost":0.2618,"rotacion":0.154,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.35,"revinate":84.13,"staff_bk":9.0,"staff_hw":9.5},"CTG":{"ebitdar":0.8305,"ebitda":0.7825,"fb_rev":0.8717,"staff":0.743,"food_cost":0.3127,"rotacion":0.157,"bk_ytd":8.6,"hw_ytd":9.4,"eval":4.27,"revinate":65.81,"staff_bk":8.8,"staff_hw":9.7},"GET":{"ebitdar":0.9358,"ebitda":0.8437,"fb_rev":0.7933,"staff":0.9135,"food_cost":0.3005,"rotacion":0.198,"bk_ytd":8.7,"hw_ytd":9.4,"eval":4.27,"revinate":69.59,"staff_bk":9.3,"staff_hw":10.0},"GUA":{"ebitdar":0.7598,"ebitda":0.7598,"fb_rev":0.9653,"staff":1.3635,"food_cost":0.3151,"rotacion":0.267,"bk_ytd":9.0,"hw_ytd":8.8,"eval":4.44,"revinate":71.18,"staff_bk":8.9,"staff_hw":8.0},"MDE":{"ebitdar":0.8552,"ebitda":0.7538,"fb_rev":0.7594,"staff":0.7245,"food_cost":0.3616,"rotacion":0.233,"bk_ytd":9.1,"hw_ytd":9.5,"eval":4.76,"revinate":84.59,"staff_bk":9.0,"staff_hw":9.3},"SAL":{"ebitdar":1.116,"ebitda":1.1165,"fb_rev":0.9953,"staff":1.125,"food_cost":0.2798,"rotacion":0.256,"bk_ytd":9.5,"hw_ytd":9.7,"eval":4.81,"revinate":93.02,"staff_bk":9.8,"staff_hw":9.9},"ADR":{"ebitdar":1.362,"ebitda":1.427,"fb_rev":0.6477,"staff":0.662,"food_cost":0.3179,"rotacion":0.191,"bk_ytd":8.4,"hw_ytd":8.5,"eval":4.72,"revinate":75.16,"staff_bk":8.5,"staff_hw":10.0},"SMR":{"ebitdar":0.5719,"ebitda":0.4614,"fb_rev":0.7078,"staff":1.457,"food_cost":0.2952,"rotacion":0.127,"bk_ytd":9.1,"hw_ytd":9.4,"eval":4.42,"revinate":81.78,"staff_bk":9.3,"staff_hw":8.9},"TAY":{"ebitdar":0.7837,"ebitda":0.7689,"fb_rev":0.9334,"staff":0.8895,"food_cost":0.3447,"rotacion":0.183,"bk_ytd":8.9,"hw_ytd":9.3,"eval":4.62,"revinate":81.69,"staff_bk":9.1,"staff_hw":8.4},"LFO":{"ebitdar":1.05,"ebitda":1.05,"fb_rev":2.1885,"staff":1.205,"food_cost":0.2199,"rotacion":0.258,"bk_ytd":9.1,"hw_ytd":9.8,"eval":4.53,"revinate":94.44,"staff_bk":9.5,"staff_hw":9.7},"SJO":{"ebitdar":0.9006,"ebitda":1.05,"fb_rev":0.4697,"staff":1.725,"food_cost":0.2636,"rotacion":0.0,"bk_ytd":9.1,"hw_ytd":9.6,"eval":4.57,"revinate":77.78,"staff_bk":9.3,"staff_hw":9.8},"UIO":{"ebitdar":1.4987,"ebitda":1.9225,"fb_rev":0.9079,"staff":1.322,"food_cost":0.3068,"rotacion":0.087,"bk_ytd":9.1,"hw_ytd":9.3,"eval":3.62,"revinate":0,"staff_bk":9.4,"staff_hw":10.0},"BAC":{"ebitdar":1.05,"ebitda":1.05,"fb_rev":2.0809,"staff":1.2265,"food_cost":0.448,"rotacion":0.27,"bk_ytd":9.3,"hw_ytd":9.6,"eval":0,"revinate":97.98,"staff_bk":9.9,"staff_hw":10.0},"CDMX":{"ebitdar":0.969,"ebitda":0.96,"fb_rev":0.8022,"staff":1.1655,"food_cost":0.3349,"rotacion":0.267,"bk_ytd":8.6,"hw_ytd":9.3,"eval":4.5,"revinate":79.26,"staff_bk":9.0,"staff_hw":10.0},"OAX":{"ebitdar":0.9968,"ebitda":0.8992,"fb_rev":0.9218,"staff":1.291,"food_cost":0.2732,"rotacion":0.083,"bk_ytd":8.7,"hw_ytd":9.4,"eval":4.29,"revinate":81.94,"staff_bk":9.5,"staff_hw":9.0},"PES":{"ebitdar":1.1767,"ebitda":1.2147,"fb_rev":1.1562,"staff":0.932,"food_cost":0.3304,"rotacion":0.125,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.53,"revinate":88.89,"staff_bk":9.1,"staff_hw":9.5},"SAY":{"ebitdar":0.6362,"ebitda":0.2339,"fb_rev":0.7001,"staff":1.663,"food_cost":0.398,"rotacion":0.0,"bk_ytd":9.1,"hw_ytd":9.5,"eval":4.35,"revinate":97.22,"staff_bk":9.6,"staff_hw":8.7},"PAN":{"ebitdar":9.9289,"ebitda":1.05,"fb_rev":2.0261,"staff":0.8175,"food_cost":0.4311,"rotacion":0.046,"bk_ytd":8.0,"hw_ytd":8.8,"eval":4.13,"revinate":81.54,"staff_bk":8.9,"staff_hw":9.6},"ARE":{"ebitdar":1.0696,"ebitda":1.145,"fb_rev":1.239,"staff":1.1125,"food_cost":0.3132,"rotacion":0.13,"bk_ytd":9.1,"hw_ytd":9.7,"eval":4.8,"revinate":95.24,"staff_bk":9.8,"staff_hw":10.0},"CUS":{"ebitdar":0.7927,"ebitda":0.7193,"fb_rev":1.0952,"staff":0.741,"food_cost":0.3351,"rotacion":0.148,"bk_ytd":9.2,"hw_ytd":9.8,"eval":4.55,"revinate":84.04,"staff_bk":9.7,"staff_hw":9.5},"HUA":{"ebitdar":0.7829,"ebitda":0.6889,"fb_rev":0.8435,"staff":0.787,"food_cost":0.2873,"rotacion":0.062,"bk_ytd":8.9,"hw_ytd":9.6,"eval":4.31,"revinate":97.88,"staff_bk":9.2,"staff_hw":10.0},"LIM":{"ebitdar":1.2038,"ebitda":1.338,"fb_rev":1.2864,"staff":0.6495,"food_cost":0.2053,"rotacion":0.145,"bk_ytd":9.0,"hw_ytd":9.5,"eval":4.89,"revinate":91.79,"staff_bk":9.5,"staff_hw":9.9},"PAR":{"ebitdar":1.1608,"ebitda":1.4419,"fb_rev":1.3818,"staff":0.714,"food_cost":0.3286,"rotacion":0.098,"bk_ytd":8.7,"hw_ytd":9.6,"eval":4.38,"revinate":87.18,"staff_bk":9.3,"staff_hw":9.0},"COL":{"ebitdar":0.8982,"ebitda":0.906,"fb_rev":1.2596,"staff":1.2475,"food_cost":6.2912,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.6,"eval":4.39,"revinate":0,"staff_bk":9.1,"staff_hw":0.0},"CLU":{"ebitdar":1.7241,"ebitda":1.8444,"fb_rev":1.0504,"staff":1.277,"food_cost":0.521,"rotacion":0.133,"bk_ytd":8.8,"hw_ytd":8.8,"eval":4.35,"revinate":0,"staff_bk":9.4,"staff_hw":9.7},"MVD":{"ebitdar":0.4783,"ebitda":0.4347,"fb_rev":0.3076,"staff":1.8215,"food_cost":0.6932,"rotacion":0.286,"bk_ytd":8.7,"hw_ytd":8.7,"eval":4.53,"revinate":0,"staff_bk":8.5,"staff_hw":8.4},"MIA":{"ebitdar":1.2069,"ebitda":1.6504,"fb_rev":0,"staff":0.811,"food_cost":0,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.2,"eval":4.73,"revinate":44.4,"staff_bk":8.7,"staff_hw":8.4}},"febrero":{"BUE":{"ebitdar":1.0748,"ebitda":1.0748,"fb_rev":0.7184,"staff":1.172,"food_cost":0.2785,"rotacion":0.071,"bk_ytd":8.9,"hw_ytd":9.0,"eval":4.38,"revinate":94.44,"staff_bk":9.4,"staff_hw":9.9},"BOG":{"ebitdar":0.8698,"ebitda":0.6452,"fb_rev":0.889,"staff":1.411,"food_cost":0.2431,"rotacion":0.259,"bk_ytd":8.8,"hw_ytd":9.2,"eval":4.61,"revinate":66.67,"staff_bk":8.8,"staff_hw":9.0},"CLO":{"ebitdar":1.3196,"ebitda":1.5566,"fb_rev":1.0984,"staff":1.4635,"food_cost":0.2793,"rotacion":0.154,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.35,"revinate":91.5,"staff_bk":9.4,"staff_hw":9.9},"CTG":{"ebitdar":0.8417,"ebitda":0.7804,"fb_rev":0.9893,"staff":0.7835,"food_cost":0.2761,"rotacion":0.157,"bk_ytd":8.7,"hw_ytd":9.4,"eval":4.27,"revinate":67.68,"staff_bk":9.3,"staff_hw":9.4},"GET":{"ebitdar":1.081,"ebitda":1.0483,"fb_rev":0.9269,"staff":0.811,"food_cost":0.2742,"rotacion":0.198,"bk_ytd":8.6,"hw_ytd":9.3,"eval":4.27,"revinate":81.57,"staff_bk":9.0,"staff_hw":9.6},"GUA":{"ebitdar":0.6695,"ebitda":0.6695,"fb_rev":1.1244,"staff":1.6375,"food_cost":0.2741,"rotacion":0.267,"bk_ytd":9.0,"hw_ytd":8.7,"eval":4.44,"revinate":86.11,"staff_bk":9.2,"staff_hw":9.2},"MDE":{"ebitdar":0.7817,"ebitda":0.6173,"fb_rev":0.7502,"staff":0.859,"food_cost":0.3846,"rotacion":0.233,"bk_ytd":9.1,"hw_ytd":9.5,"eval":4.76,"revinate":90.44,"staff_bk":9.3,"staff_hw":9.7},"SAL":{"ebitdar":0.9519,"ebitda":0.9298,"fb_rev":0.8706,"staff":1.379,"food_cost":0.2849,"rotacion":0.256,"bk_ytd":9.3,"hw_ytd":9.6,"eval":4.81,"revinate":90.06,"staff_bk":9.7,"staff_hw":9.6},"ADR":{"ebitdar":1.4165,"ebitda":1.5632,"fb_rev":1.0285,"staff":0.8875,"food_cost":0.2772,"rotacion":0.191,"bk_ytd":8.3,"hw_ytd":7.8,"eval":4.72,"revinate":55.56,"staff_bk":8.7,"staff_hw":6.7},"SMR":{"ebitdar":0.8657,"ebitda":0.6859,"fb_rev":0.8471,"staff":1.4115,"food_cost":0.3224,"rotacion":0.127,"bk_ytd":9.1,"hw_ytd":9.4,"eval":4.42,"revinate":90.74,"staff_bk":9.2,"staff_hw":9.7},"TAY":{"ebitdar":0.3885,"ebitda":0.3291,"fb_rev":0.6368,"staff":1.5025,"food_cost":0.3389,"rotacion":0.183,"bk_ytd":8.9,"hw_ytd":9.2,"eval":4.62,"revinate":74.4,"staff_bk":8.4,"staff_hw":8.4},"LFO":{"ebitdar":1.05,"ebitda":1.05,"fb_rev":1.2121,"staff":1.022,"food_cost":0.3523,"rotacion":0.258,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.53,"revinate":70.83,"staff_bk":9.1,"staff_hw":9.6},"SJO":{"ebitdar":0.2082,"ebitda":-0.2078,"fb_rev":0.3024,"staff":1.959,"food_cost":0.4706,"rotacion":0.0,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.57,"revinate":93.83,"staff_bk":9.3,"staff_hw":9.6},"UIO":{"ebitdar":0.973,"ebitda":0.9284,"fb_rev":1.0982,"staff":1.588,"food_cost":0.5045,"rotacion":0.087,"bk_ytd":9.1,"hw_ytd":9.3,"eval":3.62,"revinate":0,"staff_bk":9.4,"staff_hw":10.0},"BAC":{"ebitdar":1.1515,"ebitda":1.2501,"fb_rev":1.2025,"staff":1.656,"food_cost":0.3344,"rotacion":0.27,"bk_ytd":9.2,"hw_ytd":9.5,"eval":0,"revinate":92.59,"staff_bk":9.8,"staff_hw":9.5},"CDMX":{"ebitdar":0.8445,"ebitda":0.8079,"fb_rev":0.7845,"staff":1.279,"food_cost":0.3413,"rotacion":0.267,"bk_ytd":8.6,"hw_ytd":9.2,"eval":4.5,"revinate":78.89,"staff_bk":9.3,"staff_hw":9.4},"OAX":{"ebitdar":1.2701,"ebitda":1.7162,"fb_rev":0.9801,"staff":1.247,"food_cost":0.277,"rotacion":0.083,"bk_ytd":8.7,"hw_ytd":9.3,"eval":4.29,"revinate":76.39,"staff_bk":9.1,"staff_hw":9.7},"PES":{"ebitdar":1.1272,"ebitda":1.1421,"fb_rev":1.0638,"staff":1.2965,"food_cost":0.2595,"rotacion":0.125,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.53,"revinate":80.0,"staff_bk":9.8,"staff_hw":9.8},"SAY":{"ebitdar":1.266,"ebitda":1.5687,"fb_rev":0.8915,"staff":1.421,"food_cost":0.3503,"rotacion":0.0,"bk_ytd":9.1,"hw_ytd":9.5,"eval":4.35,"revinate":93.33,"staff_bk":9.5,"staff_hw":10.0},"PAN":{"ebitdar":4.596,"ebitda":1.05,"fb_rev":-0.1202,"staff":1.05,"food_cost":0,"rotacion":0.046,"bk_ytd":8.0,"hw_ytd":8.7,"eval":4.13,"revinate":84.41,"staff_bk":9.0,"staff_hw":9.1},"ARE":{"ebitdar":0.5106,"ebitda":-1.4055,"fb_rev":0.8048,"staff":1.5105,"food_cost":0.3231,"rotacion":0.13,"bk_ytd":9.2,"hw_ytd":9.7,"eval":4.8,"revinate":95.05,"staff_bk":9.8,"staff_hw":9.8},"CUS":{"ebitdar":0.6695,"ebitda":0.3946,"fb_rev":0.9559,"staff":1.108,"food_cost":0.3631,"rotacion":0.148,"bk_ytd":9.2,"hw_ytd":9.8,"eval":4.55,"revinate":93.83,"staff_bk":9.7,"staff_hw":9.9},"HUA":{"ebitdar":0.6117,"ebitda":0.4235,"fb_rev":0.7393,"staff":0.971,"food_cost":0.2786,"rotacion":0.062,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.31,"revinate":92.65,"staff_bk":8.8,"staff_hw":9.6},"LIM":{"ebitdar":1.2948,"ebitda":1.5785,"fb_rev":1.2112,"staff":0.73,"food_cost":0.2433,"rotacion":0.145,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.89,"revinate":76.95,"staff_bk":9.2,"staff_hw":9.8},"PAR":{"ebitdar":0.7488,"ebitda":0.8839,"fb_rev":1.1855,"staff":0.766,"food_cost":0.2945,"rotacion":0.098,"bk_ytd":8.7,"hw_ytd":9.5,"eval":4.38,"revinate":87.97,"staff_bk":9.1,"staff_hw":8.6},"COL":{"ebitdar":0.5657,"ebitda":0.4788,"fb_rev":0.2943,"staff":1.58,"food_cost":13.1165,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.6,"eval":4.39,"revinate":0,"staff_bk":9.5,"staff_hw":0.0},"CLU":{"ebitdar":0.3087,"ebitda":0.1541,"fb_rev":1.1677,"staff":2.0955,"food_cost":0.5913,"rotacion":0.133,"bk_ytd":8.8,"hw_ytd":8.8,"eval":4.35,"revinate":0,"staff_bk":9.1,"staff_hw":10.0},"MVD":{"ebitdar":0.6727,"ebitda":0.635,"fb_rev":0.8204,"staff":1.6495,"food_cost":0.6049,"rotacion":0.286,"bk_ytd":8.6,"hw_ytd":8.7,"eval":4.53,"revinate":0,"staff_bk":8.4,"staff_hw":9.1},"MIA":{"ebitdar":1.0117,"ebitda":1.0239,"fb_rev":0,"staff":0.9,"food_cost":0,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.0,"eval":4.73,"revinate":74.51,"staff_bk":8.6,"staff_hw":8.7}},"marzo":{"BUE":{"ebitdar":0.7334,"ebitda":0.7334,"fb_rev":0.5425,"staff":1.216,"food_cost":0.5152,"rotacion":0.071,"bk_ytd":8.8,"hw_ytd":9.1,"eval":4.38,"revinate":0,"staff_bk":9.2,"staff_hw":10.0},"BOG":{"ebitdar":0.6328,"ebitda":0.0991,"fb_rev":0.7396,"staff":1.35,"food_cost":0.4004,"rotacion":0.259,"bk_ytd":8.7,"hw_ytd":9.2,"eval":4.61,"revinate":76.26,"staff_bk":9.0,"staff_hw":9.3},"CLO":{"ebitdar":1.2911,"ebitda":1.4192,"fb_rev":1.0827,"staff":1.28,"food_cost":0.2823,"rotacion":0.154,"bk_ytd":8.8,"hw_ytd":9.5,"eval":4.35,"revinate":86.22,"staff_bk":8.6,"staff_hw":8.0},"CTG":{"ebitdar":0.8227,"ebitda":0.76,"fb_rev":0.753,"staff":0.776,"food_cost":0.2697,"rotacion":0.157,"bk_ytd":8.6,"hw_ytd":9.4,"eval":4.27,"revinate":76.81,"staff_bk":9.0,"staff_hw":7.3},"GET":{"ebitdar":1.3815,"ebitda":1.6477,"fb_rev":0.9187,"staff":0.796,"food_cost":0.2649,"rotacion":0.198,"bk_ytd":8.6,"hw_ytd":9.3,"eval":4.27,"revinate":80.63,"staff_bk":9.6,"staff_hw":10.0},"GUA":{"ebitdar":0.5384,"ebitda":0.5384,"fb_rev":0.9705,"staff":1.587,"food_cost":0.4093,"rotacion":0.267,"bk_ytd":9.0,"hw_ytd":8.8,"eval":4.44,"revinate":100,"staff_bk":9.2,"staff_hw":10.0},"MDE":{"ebitdar":0.8407,"ebitda":0.7105,"fb_rev":0.7591,"staff":0.7545,"food_cost":0.4312,"rotacion":0.233,"bk_ytd":9.0,"hw_ytd":9.5,"eval":4.76,"revinate":84.49,"staff_bk":9.4,"staff_hw":10.0},"SAL":{"ebitdar":1.32,"ebitda":1.3489,"fb_rev":0.9081,"staff":0.989,"food_cost":0.233,"rotacion":0.256,"bk_ytd":9.3,"hw_ytd":9.6,"eval":4.81,"revinate":93.7,"staff_bk":9.9,"staff_hw":10.0},"ADR":{"ebitdar":1.733,"ebitda":1.9944,"fb_rev":1.4283,"staff":0.862,"food_cost":0.2581,"rotacion":0.191,"bk_ytd":8.2,"hw_ytd":7.9,"eval":4.72,"revinate":0,"staff_bk":8.7,"staff_hw":6.7},"SMR":{"ebitdar":0.5186,"ebitda":0.1237,"fb_rev":0.6154,"staff":1.782,"food_cost":0.3531,"rotacion":0.127,"bk_ytd":9.1,"hw_ytd":9.4,"eval":4.42,"revinate":88.89,"staff_bk":9.5,"staff_hw":9.3},"TAY":{"ebitdar":0.7452,"ebitda":0.72,"fb_rev":0.7149,"staff":1.0225,"food_cost":0.3013,"rotacion":0.183,"bk_ytd":8.9,"hw_ytd":8.7,"eval":4.62,"revinate":78.81,"staff_bk":9.0,"staff_hw":7.8},"LFO":{"ebitdar":3.2712,"ebitda":45.0882,"fb_rev":1.465,"staff":0.933,"food_cost":0.3623,"rotacion":0.258,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.53,"revinate":85.67,"staff_bk":9.5,"staff_hw":9.9},"SJO":{"ebitdar":0.2814,"ebitda":-0.1769,"fb_rev":0.4095,"staff":1.968,"food_cost":0.2756,"rotacion":0.0,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.57,"revinate":92.18,"staff_bk":9.4,"staff_hw":9.8},"UIO":{"ebitdar":0.6991,"ebitda":0.3149,"fb_rev":0.7559,"staff":1.785,"food_cost":0.5344,"rotacion":0.087,"bk_ytd":9.4,"hw_ytd":9.3,"eval":3.62,"revinate":0,"staff_bk":9.3,"staff_hw":10.0},"BAC":{"ebitdar":1.211,"ebitda":1.3891,"fb_rev":1.3173,"staff":1.404,"food_cost":0.3277,"rotacion":0.27,"bk_ytd":9.1,"hw_ytd":9.5,"eval":0,"revinate":100,"staff_bk":9.4,"staff_hw":10.0},"CDMX":{"ebitdar":0.5875,"ebitda":0.5029,"fb_rev":0.7569,"staff":1.477,"food_cost":0.3355,"rotacion":0.267,"bk_ytd":8.6,"hw_ytd":9.2,"eval":4.5,"revinate":85.83,"staff_bk":9.4,"staff_hw":10.0},"OAX":{"ebitdar":1.1033,"ebitda":1.1354,"fb_rev":0.9119,"staff":1.1035,"food_cost":0.313,"rotacion":0.083,"bk_ytd":8.7,"hw_ytd":9.3,"eval":4.29,"revinate":0,"staff_bk":9.1,"staff_hw":10.0},"PES":{"ebitdar":1.1589,"ebitda":1.2199,"fb_rev":1.0934,"staff":1.2635,"food_cost":0.2695,"rotacion":0.125,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.53,"revinate":65.56,"staff_bk":9.4,"staff_hw":10.0},"SAY":{"ebitdar":0.5623,"ebitda":0.1615,"fb_rev":0.8362,"staff":1.8105,"food_cost":0.344,"rotacion":0.0,"bk_ytd":9.2,"hw_ytd":9.5,"eval":4.35,"revinate":88.19,"staff_bk":9.9,"staff_hw":9.7},"PAN":{"ebitdar":2.3234,"ebitda":3.5576,"fb_rev":0.7718,"staff":0.6775,"food_cost":0.3469,"rotacion":0.046,"bk_ytd":8.0,"hw_ytd":8.7,"eval":4.13,"revinate":82.22,"staff_bk":9.0,"staff_hw":9.6},"ARE":{"ebitdar":0.6542,"ebitda":0.416,"fb_rev":0.7717,"staff":1.191,"food_cost":0.3428,"rotacion":0.13,"bk_ytd":9.2,"hw_ytd":9.7,"eval":4.8,"revinate":96.03,"staff_bk":9.7,"staff_hw":10.0},"CUS":{"ebitdar":0.8316,"ebitda":0.7871,"fb_rev":0.9912,"staff":0.5845,"food_cost":0.338,"rotacion":0.148,"bk_ytd":9.3,"hw_ytd":9.8,"eval":4.55,"revinate":90.64,"staff_bk":10.0,"staff_hw":9.8},"HUA":{"ebitdar":0.626,"ebitda":0.5178,"fb_rev":0.6436,"staff":0.7865,"food_cost":0.3099,"rotacion":0.062,"bk_ytd":8.9,"hw_ytd":9.5,"eval":4.31,"revinate":91.67,"staff_bk":9.6,"staff_hw":9.4},"LIM":{"ebitdar":1.378,"ebitda":1.6112,"fb_rev":1.2344,"staff":0.5535,"food_cost":0.211,"rotacion":0.145,"bk_ytd":9.0,"hw_ytd":9.6,"eval":4.89,"revinate":84.34,"staff_bk":9.6,"staff_hw":9.8},"PAR":{"ebitdar":0.7773,"ebitda":0.8893,"fb_rev":1.0089,"staff":0.581,"food_cost":0.3089,"rotacion":0.098,"bk_ytd":8.7,"hw_ytd":9.5,"eval":4.38,"revinate":90.6,"staff_bk":9.1,"staff_hw":10.0},"COL":{"ebitdar":0.2457,"ebitda":-0.005,"fb_rev":1.2875,"staff":1.8145,"food_cost":5.071,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.6,"eval":4.39,"revinate":0,"staff_bk":8.8,"staff_hw":0.0},"CLU":{"ebitdar":0.5393,"ebitda":0.419,"fb_rev":0.8212,"staff":2.0105,"food_cost":0.6709,"rotacion":0.133,"bk_ytd":8.8,"hw_ytd":8.9,"eval":4.35,"revinate":90,"staff_bk":9.1,"staff_hw":10.0},"MVD":{"ebitdar":0.6339,"ebitda":0.6076,"fb_rev":0.6062,"staff":1.4205,"food_cost":0.5889,"rotacion":0.286,"bk_ytd":8.6,"hw_ytd":8.7,"eval":4.53,"revinate":90,"staff_bk":9.0,"staff_hw":10.0},"MIA":{"ebitdar":1.2072,"ebitda":1.363,"fb_rev":0,"staff":0.612,"food_cost":0,"rotacion":0.0,"bk_ytd":8.5,"hw_ytd":9.0,"eval":4.73,"revinate":81.83,"staff_bk":8.5,"staff_hw":9.5}}};
+const COL={col:'var(--co)',mxca:'var(--mx)',pecys:'var(--pe)',mia:'var(--mi)'};
+const RMAP={col:'co',mxca:'mx',pecys:'pe',mia:'mi'};
+const RN={col:'Colombia',mxca:'México & CA',pecys:'Perú/Ec/Sur',mia:'Miami'};
+const PL={enero:'Enero 2026',febrero:'Febrero 2026',marzo:'Marzo 2026',q1:'Q1 2026'};
+let cM='marzo',cR='all',isMv=false,cQ='all',highlightOps=null,sortCol=null,sortDir='desc';
+const svg=document.getElementById('chart'),cBox=document.getElementById('chartBox'),tt=document.getElementById('tooltip');
+const CHART_W=1400,CHART_H=720,PAD={l:70,r:40,t:50,b:60};
+const plotW=CHART_W-PAD.l-PAD.r,plotH=CHART_H-PAD.t-PAD.b;
+const xScale=v=>PAD.l+(v/10.8)*plotW;
+const yScale=v=>PAD.t+(1-v/10.8)*plotH;
+const $=id=>document.getElementById(id);
+const avg=(a,k)=>a.length?a.reduce((s,p)=>s+p[k],0)/a.length:0;
+const fD=v=>v>=0?'+'+v.toFixed(1):v.toFixed(1);
+const pct=v=>Math.min(v*100,999).toFixed(0)+'%';
+const prevM=m=>({febrero:'enero',marzo:'febrero',q1:'marzo'}[m]);
+function getSem(f,e,t,ops,month){
+// Prefer official classification from Excel if available
+if(ops&&month&&D[month]){const p=D[month].find(x=>x.ops===ops);if(p&&p.sem)return p.sem}
+// Fallback to computed (for backward compat)
+if(f>=6.5&&e>=6.5)return'tp';if((f>=6.5||e>=6.5)&&t>=5)return'ot';if(t>=4)return'wa';return'ar'
+}
+// Helper: get semaforo directly from a property object (uses official sem field)
+function getSemP(p,month){return p.sem||getSem(p.fin,p.exp,p.total,p.ops,month)}
+const semL={tp:'⭐ Top Performer',ot:'🔵 On Track',wa:'🟡 Watch',ar:'🔴 At Risk'};
+const semCl={tp:'tp',ot:'ot',wa:'wa',ar:'ar'};
+const REGION_HEX={col:'#D07A10',mxca:'#1A9E6E',pecys:'#1565C0',mia:'#7C3AED'};
+// Anti-overlap collision resolver (from reference)
+function resolveOverlaps(pts,iterations=25){const arr=pts.map(p=>({...p}));for(let iter=0;iter<iterations;iter++){let moved=false;for(let i=0;i<arr.length;i++){for(let j=i+1;j<arr.length;j++){const dx=arr[j].px-arr[i].px;const dy=arr[j].py-arr[i].py;const dist=Math.sqrt(dx*dx+dy*dy);const minD=arr[i].r+arr[j].r+3;if(dist<minD&&dist>.01){const overlap=(minD-dist)/2;const nx=dx/dist,ny=dy/dist;arr[i].px-=nx*overlap*.9;arr[i].py-=ny*overlap*.9;arr[j].px+=nx*overlap*.9;arr[j].py+=ny*overlap*.9;moved=true}}}if(!moved)break}arr.forEach(p=>{p.px=Math.max(PAD.l+p.r,Math.min(PAD.l+plotW-p.r,p.px));p.py=Math.max(PAD.t+p.r,Math.min(PAD.t+plotH-p.r,p.py))});return arr}
+function getRadius(total){return total>=7?17:total>=5?14:11}
+let mvAnimProg=1,mvAnimRAF=null;
+function animateMovement(){if(mvAnimRAF)cancelAnimationFrame(mvAnimRAF);mvAnimProg=0;const start=performance.now();const duration=3000;function step(now){const e=(now-start)/duration;mvAnimProg=Math.min(e,1);mvAnimProg=1-Math.pow(1-mvAnimProg,2.5);renderChart();if(mvAnimProg<1)mvAnimRAF=requestAnimationFrame(step);else mvAnimProg=1}mvAnimRAF=requestAnimationFrame(step)}
+function renderChart(){const m=isMv?'marzo':cM;const x65=xScale(6.5),y65=yScale(6.5);
+let dataM=D[isMv?'marzo':cM].filter(p=>cR==='all'||p.region===cR);if(cQ!=='all')dataM=dataM.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))===cQ);
+// If a specific property is highlighted (clicked), ONLY show that one
+if(highlightOps)dataM=dataM.filter(p=>p.ops===highlightOps);
+
+// Movement mode: render origin points + trajectory + current animated position
+let arrows='',originPoints='',bubbles='';
+if(isMv){
+const tr=$('mvTr').value;const from=tr.split('-')[0]==='ene'?'enero':'febrero';const to=tr.split('-')[1]==='feb'?'febrero':'marzo';
+dataM=D[from].filter(p=>cR==='all'||p.region===cR);
+if(cQ!=='all')dataM=dataM.filter(p=>{const pt=D[to].find(x=>x.ops===p.ops);return pt&&(pt.sem||getSem(pt.fin,pt.exp,pt.total))===cQ});
+// If property isolated, keep only that one in movement mode too
+if(highlightOps)dataM=dataM.filter(p=>p.ops===highlightOps);
+
+// Origin points (clickable, with region color but muted)
+dataM.forEach(pf=>{const pt=D[to].find(x=>x.ops===pf.ops);if(!pt)return;
+const x1=xScale(pf.fin),y1=yScale(pf.exp);
+const c=REGION_HEX[pf.region];
+originPoints+=`<g class="bubble-origin" data-ops="${pf.ops}" data-month="${from}" style="cursor:pointer">
+<circle cx="${x1}" cy="${y1}" r="7" fill="${c}" stroke="#fff" stroke-width="2" opacity=".55"/>
+<circle cx="${x1}" cy="${y1}" r="9" fill="none" stroke="${c}" stroke-width="1" opacity=".3"/>
+</g>`});
+
+// Trajectories (dashed lines with arrows)
+dataM.forEach(pf=>{const pt=D[to].find(x=>x.ops===pf.ops);if(!pt)return;
+const x1=xScale(pf.fin),y1=yScale(pf.exp);
+const x2Final=xScale(pt.fin),y2Final=yScale(pt.exp);
+// Animated endpoint position
+const x2=x1+(x2Final-x1)*mvAnimProg;const y2=y1+(y2Final-y1)*mvAnimProg;
+const dist=Math.sqrt((x2-x1)**2+(y2-y1)**2);if(dist<5)return;
+const angle=Math.atan2(y2-y1,x2-x1);
+const ax=x2-14*Math.cos(angle),ay=y2-14*Math.sin(angle);
+const c=REGION_HEX[pf.region];
+arrows+=`<line x1="${x1}" y1="${y1}" x2="${ax}" y2="${ay}" stroke="${c}" stroke-width="2" opacity=".7" stroke-dasharray="5,4"/>`;
+if(mvAnimProg>0.1)arrows+=`<polygon points="${x2},${y2} ${x2-11*Math.cos(angle-.4)},${y2-11*Math.sin(angle-.4)} ${x2-11*Math.cos(angle+.4)},${y2-11*Math.sin(angle+.4)}" fill="${c}" opacity=".85"/>`;
+});
+
+// Current (target) bubbles - only render final positions when animation complete
+const finalPoints=dataM.map(pf=>{const pt=D[to].find(x=>x.ops===pf.ops);if(!pt)return null;
+return{...pt,px:xScale(pt.fin),py:yScale(pt.exp),r:getRadius(pt.total),color:REGION_HEX[pt.region]}}).filter(Boolean);
+const resolvedFinal=finalPoints.length>1?resolveOverlaps(finalPoints):finalPoints;
+resolvedFinal.forEach(p=>{
+// Interpolate position with animation
+const pf=D[from].find(x=>x.ops===p.ops);
+const x1=xScale(pf.fin),y1=yScale(pf.exp);
+const px=x1+(p.px-x1)*mvAnimProg;
+const py=y1+(p.py-y1)*mvAnimProg;
+const isHL=highlightOps===p.ops;
+const alpha=mvAnimProg;
+bubbles+=`<g class="bubble" data-ops="${p.ops}" data-month="${to}" opacity="${alpha}">
+<circle cx="${px}" cy="${py+3}" r="${p.r}" fill="rgba(0,0,0,0.12)"/>
+<circle cx="${px}" cy="${py}" r="${p.r}" fill="${p.color}" stroke="#fff" stroke-width="3"/>
+${isHL?`<circle cx="${px}" cy="${py}" r="${p.r+7}" fill="none" stroke="${p.color}" stroke-width="2" stroke-dasharray="4,3"/>`:''}
+${mvAnimProg>.6?`<text class="bubble-label" x="${px+p.r+6}" y="${py+4}">${p.name}</text>`:''}
+</g>`});
+}else{
+// Standard mode
+const points=dataM.map(p=>({...p,px:xScale(p.fin),py:yScale(p.exp),r:getRadius(p.total),color:REGION_HEX[p.region]}));
+const resolved=points.length>1?resolveOverlaps(points):points;
+resolved.forEach(p=>{const isHL=highlightOps===p.ops;bubbles+=`<g class="bubble" data-ops="${p.ops}" data-month="${m}"><circle cx="${p.px}" cy="${p.py+3}" r="${p.r}" fill="rgba(0,0,0,0.1)"/><circle cx="${p.px}" cy="${p.py}" r="${p.r}" fill="${p.color}" stroke="#fff" stroke-width="2.5"/>${isHL?`<circle cx="${p.px}" cy="${p.py}" r="${p.r+7}" fill="none" stroke="${p.color}" stroke-width="2" stroke-dasharray="4,3"/>`:''}<text class="bubble-label" x="${p.px+p.r+6}" y="${p.py+4}">${p.name}</text></g>`});
+}
+
+// Build full SVG
+svg.innerHTML=`
+<rect x="${PAD.l}" y="${PAD.t}" width="${x65-PAD.l}" height="${y65-PAD.t}" fill="#D1FAE5" opacity=".35"/>
+<rect x="${x65}" y="${PAD.t}" width="${PAD.l+plotW-x65}" height="${y65-PAD.t}" fill="#A7F3D0" opacity=".5"/>
+<rect x="${PAD.l}" y="${y65}" width="${x65-PAD.l}" height="${PAD.t+plotH-y65}" fill="#FEE2E2" opacity=".4"/>
+<rect x="${x65}" y="${y65}" width="${PAD.l+plotW-x65}" height="${PAD.t+plotH-y65}" fill="#FEF3C7" opacity=".4"/>
+${[0,2,4,6,8,10].map(v=>`<line class="grid-line" x1="${xScale(v)}" y1="${PAD.t}" x2="${xScale(v)}" y2="${PAD.t+plotH}"/><line class="grid-line" x1="${PAD.l}" y1="${yScale(v)}" x2="${PAD.l+plotW}" y2="${yScale(v)}"/>`).join('')}
+<line class="divider-line" x1="${x65}" y1="${PAD.t}" x2="${x65}" y2="${PAD.t+plotH}"/>
+<line class="divider-line" x1="${PAD.l}" y1="${y65}" x2="${PAD.l+plotW}" y2="${y65}"/>
+<text class="quadrant-label-svg" x="${PAD.l+16}" y="${PAD.t+plotH-16}">TURNAROUND</text>
+<text class="quadrant-label-svg" x="${x65+16}" y="${PAD.t+plotH-16}">FIN STRONG</text>
+<text class="quadrant-label-svg" x="${PAD.l+16}" y="${PAD.t+22}">OPS STRONG</text>
+<text class="quadrant-label-svg tp" x="${x65+16}" y="${PAD.t+22}">⭐ TOP PERFORMER</text>
+${[0,2,4,6,8,10,10.8].map(v=>`<text class="tick-label-svg" x="${xScale(v)}" y="${PAD.t+plotH+24}" text-anchor="middle">${v===10.8?'10,8':v}</text><text class="tick-label-svg" x="${PAD.l-12}" y="${yScale(v)+4}" text-anchor="end">${v===10.8?'10,8':v}</text>`).join('')}
+<text class="axis-label-svg" x="${PAD.l+plotW/2}" y="${CHART_H-18}" text-anchor="middle">Financial Score →</text>
+<text class="axis-label-svg" x="20" y="${PAD.t+plotH/2}" text-anchor="middle" transform="rotate(-90, 20, ${PAD.t+plotH/2})">Experience Score →</text>
+<g>${arrows}</g>
+<g>${originPoints}</g>
+<g>${bubbles}</g>`;
+attachBubbleEvents()}
+function attachBubbleEvents(){
+// Current bubbles (final position in movement, or single position in std)
+svg.querySelectorAll('.bubble').forEach(el=>{const ops=el.dataset.ops;const month=el.dataset.month;const p=D[month].find(x=>x.ops===ops);if(!p)return;
+el.addEventListener('click',e=>{e.stopPropagation();openDrawer(ops)});
+el.addEventListener('mouseenter',()=>showTip(el,p,month));
+el.addEventListener('mouseleave',()=>tt.classList.remove('visible'))});
+// Origin points (only in movement mode)
+svg.querySelectorAll('.bubble-origin').forEach(el=>{const ops=el.dataset.ops;const month=el.dataset.month;const p=D[month].find(x=>x.ops===ops);if(!p)return;
+el.addEventListener('mouseenter',()=>showTip(el,p,month));
+el.addEventListener('mouseleave',()=>tt.classList.remove('visible'));
+el.addEventListener('click',e=>{e.stopPropagation();openDrawer(ops)})});
+}
+const COUNTRY={BUE:'Argentina',BOG:'Colombia',CLO:'Colombia',CTG:'Colombia',GET:'Colombia',GUA:'Colombia',MDE:'Colombia',SAL:'Colombia',ADR:'Colombia',SMR:'Colombia',TAY:'Colombia',LFO:'Costa Rica',SJO:'Costa Rica',UIO:'Ecuador',BAC:'México',CDMX:'México',OAX:'México',PES:'México',SAY:'México',PAN:'Panamá',ARE:'Perú',CUS:'Perú',HUA:'Perú',LIM:'Perú',PAR:'Perú',COL:'Uruguay',CLU:'Uruguay',MVD:'Uruguay',MIA:'USA'};
+const MONTH_LBL={enero:'Enero',febrero:'Febrero',marzo:'Marzo'};
+function showTip(el,p,month){
+const s=(p.sem||getSem(p.fin,p.exp,p.total));
+const pm=prevM(month);const pp=pm?D[pm].find(x=>x.ops===p.ops):null;
+const rect=cBox.getBoundingClientRect();const br=el.getBoundingClientRect();
+let lx=br.left-rect.left+br.width/2-130;
+let ly=br.top-rect.top-10-210;
+if(lx<8)lx=8;if(lx+260>rect.width)lx=rect.width-260;
+if(ly<8)ly=br.top-rect.top+br.height+10;
+const semColor={tp:'g',ot:'',wa:'a',ar:'r'};
+const dTot=pp?(p.total-pp.total):null;
+tt.classList.add('visible');tt.style.left=lx+'px';tt.style.top=ly+'px';
+tt.innerHTML=`<div class="tt-hdr"><span class="tt-name">${p.name}</span><span class="tt-ops">· ${p.ops}</span></div>
+<div style="font-size:10px;color:#FDBA74;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">📅 ${MONTH_LBL[month]||month} 2026</div>
+<div class="tt-row"><span class="tt-label">País</span><span class="tt-val">${COUNTRY[p.ops]||'—'}</span></div>
+<div class="tt-row"><span class="tt-label">Financial</span><span class="tt-val">${p.fin.toFixed(1)}</span></div>
+<div class="tt-row"><span class="tt-label">OPEX / Exp</span><span class="tt-val">${p.exp.toFixed(1)}</span></div>
+<div class="tt-row"><span class="tt-label">Total</span><span class="tt-val ${semColor[s]}">${p.total.toFixed(2)}</span></div>
+<div class="tt-row"><span class="tt-label">Estado</span><span class="tt-val ${semColor[s]}">${semL[s].replace(/[⭐🔵🟡🔴]\s*/,'')}</span></div>
+${pp?`<div class="tt-row" style="border-top:1px solid rgba(255,255,255,.15);padding-top:6px;margin-top:4px"><span class="tt-label">Δ vs ${pm}</span><span class="tt-val ${dTot>=0?'g':'r'}">${fD(dTot)}</span></div>`:''}`;
+}
+function drawStd(){renderChart()}
+function drawMov(){renderChart()}
+function animMov(){renderChart()}
+function resize(){} // SVG handles resize via viewBox
+// KPI BAR
+function updKpis(){
+// If in movement mode, use the destination month from the selector (not hard-coded marzo)
+let m;
+if(isMv){const tr=$('mvTr')?$('mvTr').value:'feb-mar';m=tr.split('-')[1]==='feb'?'febrero':'marzo'}
+else m=cM;
+const d=D[m];const pm=prevM(m);const pr=pm?D[pm]:null;const s={tp:0,ot:0,wa:0,ar:0};d.forEach(p=>s[(p.sem||getSem(p.fin,p.exp,p.total))]++);
+// Quadrant distribution pills
+if($('quadPills'))$('quadPills').innerHTML=`
+<div class="qpill tp ${cQ==='tp'?'active':''}" onclick="setQuad('tp')"><span class="qpill-dot"></span>⭐ Top Performer<span style="margin-left:6px;font-weight:900">${s.tp}</span></div>
+<div class="qpill ot ${cQ==='ot'?'active':''}" onclick="setQuad('ot')"><span class="qpill-dot"></span>🔵 On Track<span style="margin-left:6px;font-weight:900">${s.ot}</span></div>
+<div class="qpill wa ${cQ==='wa'?'active':''}" onclick="setQuad('wa')"><span class="qpill-dot"></span>🟡 Watch<span style="margin-left:6px;font-weight:900">${s.wa}</span></div>
+<div class="qpill ar ${cQ==='ar'?'active':''}" onclick="setQuad('ar')"><span class="qpill-dot"></span>🔴 At Risk<span style="margin-left:6px;font-weight:900">${s.ar}</span></div>`;
+// Inline score KPIs (for old layout compatibility)
+const avgT=avg(d,'total'),avgF=avg(d,'fin'),avgE=avg(d,'exp');
+const dTot=pr?avgT-avg(pr,'total'):null;const dFin=pr?avgF-avg(pr,'fin'):null;const dExp=pr?avgE-avg(pr,'exp'):null;
+if($('scoreKpis'))$('scoreKpis').innerHTML=`
+<div class="skpi"><div class="sl">Total</div><div class="sv" style="color:var(--orange)">${avgT.toFixed(1)}</div>${pr?`<div class="sd ${dTot>=0?'g':'r'}">${fD(dTot)}</div>`:''}</div>
+<div class="skpi"><div class="sl">Financial</div><div class="sv">${avgF.toFixed(1)}</div>${pr?`<div class="sd ${dFin>=0?'g':'r'}">${fD(dFin)}</div>`:''}</div>
+<div class="skpi"><div class="sl">Experience</div><div class="sv">${avgE.toFixed(1)}</div>${pr?`<div class="sd ${dExp>=0?'g':'r'}">${fD(dExp)}</div>`:''}</div>`;
+
+// ═══ COCKPIT: Region pills in top bar ═══
+if($('cRegionPills')){
+const regs=[['all','⚪','Todas',29],['col','🇨🇴','Colombia',11],['mxca','🇲🇽','México & CA',10],['pecys','🇵🇪','Perú/Ec/Sur',7],['mia','🇺🇸','Miami',1]];
+$('cRegionPills').innerHTML=regs.map(([k,fl,nm,cnt])=>{const col=k==='all'?'#333':COL[k];return`<div class="cregion ${cR===k?'active':''}" onclick="cSetRegion('${k}')"><span class="dot" style="background:${col}"></span>${fl} ${nm}<span class="cnt">${cnt}</span></div>`}).join('');
+}
+// ═══ COCKPIT: Stats bar ═══
+if($('cockpitStats')){
+// Build filter banner if any filter active
+let filterBanner='';
+const activeFilters=[];
+if(highlightOps){const p=d.find(x=>x.ops===highlightOps);if(p)activeFilters.push(`🎯 ${p.name} (${p.ops})`)}
+if(cQ!=='all')activeFilters.push(`${semL[cQ]}`);
+if(cR!=='all')activeFilters.push(`📍 ${RN[cR]}`);
+if(activeFilters.length>0){
+filterBanner=`<div style="background:linear-gradient(90deg,var(--orange) 0%,#E8563A 100%);color:#fff;border-radius:10px;padding:10px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(240,75,36,.2)">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;opacity:.9">Filtro activo:</span>
+<span style="font-size:13px;font-weight:800">${activeFilters.join(' · ')}</span>
+</div>
+<button onclick="clearAllFilters()" style="background:#fff;color:var(--orange);border:none;padding:7px 16px;border-radius:6px;font-family:var(--font);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">✕ Limpiar y ver todo</button>
+</div>`;
+}
+
+$('cockpitStats').innerHTML=filterBanner+`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%">
+<div class="cockpit-stat-group">
+<div class="cstat"><div class="cstat-l">Score Total</div><div class="cstat-v" style="color:var(--orange)">${avgT.toFixed(1)}</div>${pr?`<div class="cstat-d ${dTot>=0?'g':'r'}">${fD(dTot)} vs ${pm||'prev'}</div>`:'<div class="cstat-d">—</div>'}</div>
+<div class="cstat"><div class="cstat-l">Financial</div><div class="cstat-v">${avgF.toFixed(1)}</div>${pr?`<div class="cstat-d ${dFin>=0?'g':'r'}">${fD(dFin)}</div>`:'<div class="cstat-d">—</div>'}</div>
+<div class="cstat"><div class="cstat-l">Experience</div><div class="cstat-v">${avgE.toFixed(1)}</div>${pr?`<div class="cstat-d ${dExp>=0?'g':'r'}">${fD(dExp)}</div>`:'<div class="cstat-d">—</div>'}</div>
+</div>
+<div class="cockpit-stat-group">
+<div class="cstat"><div class="cstat-l">⭐ Top Performer</div><div class="cstat-v" style="color:#10B981">${s.tp}</div><div class="cstat-d" style="color:#888">${((s.tp/d.length)*100).toFixed(0)}% del portfolio</div></div>
+<div class="cstat"><div class="cstat-l">🔵 On Track</div><div class="cstat-v" style="color:#1565C0">${s.ot}</div><div class="cstat-d" style="color:#888">${((s.ot/d.length)*100).toFixed(0)}%</div></div>
+<div class="cstat"><div class="cstat-l">🟡 Watch</div><div class="cstat-v" style="color:#D07A10">${s.wa}</div><div class="cstat-d" style="color:#888">${((s.wa/d.length)*100).toFixed(0)}%</div></div>
+<div class="cstat"><div class="cstat-l">🔴 At Risk</div><div class="cstat-v" style="color:#C0392B">${s.ar}</div><div class="cstat-d" style="color:#888">${((s.ar/d.length)*100).toFixed(0)}%</div></div>
+</div></div>`;
+// Make the stats container support vertical layout when banner present
+$('cockpitStats').style.flexDirection='column';$('cockpitStats').style.alignItems='stretch';
+}
+// ═══ COCKPIT: Bottom ribbon property list ═══
+if($('cPropRibbon')){
+let props=[...d];
+if(cR!=='all')props=props.filter(p=>p.region===cR);
+if(cQ!=='all')props=props.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))===cQ);
+props.sort((a,b)=>b.total-a.total);
+$('cPropRibbon').innerHTML=props.map(p=>{const sem=(p.sem||getSem(p.fin,p.exp,p.total));const col=COL[p.region];return`<div class="cprop ${highlightOps===p.ops?'highlighted':''}" onclick="handlePropClick('${p.ops}',event)"><span class="cpr-dot" style="background:${col}"></span>${p.name}<span class="cpr-score qbg ${sem}">${p.total.toFixed(1)}</span></div>`}).join('');
+// Show clear filter button if any filter active
+const hasFilter=cR!=='all'||cQ!=='all'||highlightOps;
+if($('cClearFilter'))$('cClearFilter').style.display=hasFilter?'inline':'none';
+if($('cBottomLabel')){let label=`🏨 ${props.length} propiedades`;if(highlightOps){const p=d.find(x=>x.ops===highlightOps);label+=` · Aislada: ${p?p.name:''}`}else if(cQ!=='all')label+=` · Filtro: ${semL[cQ]}`;if(cR!=='all')label+=` · ${RN[cR]}`;$('cBottomLabel').textContent=label}
+}
+// Old sidebar kpi holder
+if($('sbKpis'))$('sbKpis').innerHTML=`${cQ!=='all'?`<div style="grid-column:1/-1;text-align:center;margin-top:4px"><button onclick="clearAllFilters()" style="background:var(--orange);color:#fff;border:none;padding:5px 14px;border-radius:4px;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;width:100%">✕ Filtro: ${semL[cQ]}</button></div>`:''}`}
+// Cockpit region setter
+function cSetRegion(r){cR=r;document.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));const btn=document.querySelector(`.fb[onclick*="setReg('${r}'"]`);if(btn)btn.classList.add('active');refresh()}
+// Cockpit search: filter ribbon AND if exact match, isolate in chart
+function cFilterProps(v){
+const q=v.toLowerCase().trim();
+// Filter ribbon chips
+document.querySelectorAll('.cprop').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'});
+// If query is empty, clear any property isolation
+if(!q){if(highlightOps){highlightOps=null;refresh()}return}
+// If query matches exactly one property, isolate it in the chart
+const m=isMv?'marzo':cM;
+const matches=D[m].filter(p=>p.name.toLowerCase().includes(q)||p.ops.toLowerCase().includes(q));
+if(matches.length===1){
+// Exactly one match — isolate
+if(highlightOps!==matches[0].ops){highlightOps=matches[0].ops;refresh()}
+}else if(matches.length===0){
+// No matches, clear
+if(highlightOps){highlightOps=null;refresh()}
+}
+// Multiple matches: don't isolate, just filter ribbon
+}
+// SIDEBAR
+function buildSidebar(){const regs=[['col','🇨🇴','Colombia'],['mxca','🇲🇽','México & CA'],['pecys','🇵🇪','Perú/Ec/Sur'],['mia','🇺🇸','Miami']];const m=isMv?'marzo':cM;const d=D[m];let h='';
+// If property isolated — show clear button
+if(highlightOps){const p=d.find(x=>x.ops===highlightOps);if(p)h+=`<div style="background:var(--orange-l);border:1.5px solid rgba(240,75,36,.4);border-radius:5px;padding:10px 12px;margin-bottom:8px"><div style="font-size:10px;color:var(--gray);font-weight:600;margin-bottom:4px">🎯 PROPIEDAD AISLADA</div><div style="font-size:13px;font-weight:800;color:var(--orange);margin-bottom:6px">${p.name} (${p.ops})</div><button onclick="clearProperty()" style="background:var(--orange);color:#fff;border:none;padding:5px 12px;border-radius:4px;font-family:var(--font);font-size:10px;font-weight:700;cursor:pointer;width:100%">✕ Volver a ver todas</button></div>`}
+// If quadrant filter active, show clear button at top
+if(cQ!=='all'){h+=`<div style="background:var(--orange-l);border:1.5px solid rgba(240,75,36,.3);border-radius:5px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;font-weight:700;color:var(--orange)">Filtro: ${semL[cQ]}</span><button onclick="clearAllFilters()" style="background:var(--orange);color:#fff;border:none;padding:3px 10px;border-radius:3px;font-family:var(--font);font-size:10px;font-weight:700;cursor:pointer">✕ Ver todo</button></div>`}
+regs.forEach(([r,fl,nm])=>{let ps=d.filter(p=>p.region===r);if(cQ!=='all')ps=ps.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))===cQ);ps.sort((a,b)=>b.total-a.total);if(ps.length===0&&cQ!=='all')return;h+=`<div class="rh" onclick="this.classList.toggle('collapsed');this.nextElementSibling.classList.toggle('collapsed')"><span class="dot" style="background:${COL[r]};width:8px;height:8px;border-radius:50%;display:inline-block"></span> ${fl} ${nm} (${ps.length})<span class="rh-arrow">▼</span></div>`;h+=`<div class="rps">${ps.map(p=>{const s=(p.sem||getSem(p.fin,p.exp,p.total));return`<div class="pr ${highlightOps===p.ops?'highlighted':''}" data-pid="${p.ops}" onclick="handlePropClick('${p.ops}',event)"><span style="font-weight:600">${p.name}</span><span class="pq ${semCl[s]}">${p.total.toFixed(1)}</span></div>`}).join('')}</div>`});$('propList').innerHTML=h}
+function handlePropClick(ops,e){highlightOps=ops;openDrawer(ops);renderChart();buildSidebar();updTable()}
+function clearProperty(){highlightOps=null;renderChart();buildSidebar();updTable()}
+function setQuad(q){cQ=cQ===q?'all':q;highlightOps=null;refresh()}
+function clearAllFilters(){cQ='all';cR='all';highlightOps=null;document.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));document.querySelector('.fb').classList.add('active');refresh()}
+function filterSb(v){const q=v.toLowerCase();document.querySelectorAll('.pr').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'})}
+// TABLE
+function updTable(){const m=isMv?'marzo':cM;let d=[...D[m]].filter(p=>cR==='all'||p.region===cR);if(cQ!=='all')d=d.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))===cQ);const pm=prevM(m);const pr=pm?D[pm]:null;
+// Sort
+const cols=[{k:'name',i:0},{k:'fin',i:1},{k:'exp',i:2},{k:'total',i:3}];
+if(pr)cols.push({k:'dfin',i:4},{k:'dexp',i:5},{k:'dtotal',i:6});
+if(sortCol){d.sort((a,b)=>{let va,vb;const pp=k=>pr?pr.find(x=>x.ops===k):null;if(sortCol==='name'){va=a.name;vb=b.name;return sortDir==='asc'?va.localeCompare(vb):vb.localeCompare(va)}if(sortCol==='dfin'){va=a.fin-(pp(a.ops)?.fin||0);vb=b.fin-(pp(b.ops)?.fin||0)}else if(sortCol==='dexp'){va=a.exp-(pp(a.ops)?.exp||0);vb=b.exp-(pp(b.ops)?.exp||0)}else if(sortCol==='dtotal'){va=a.total-(pp(a.ops)?.total||0);vb=b.total-(pp(b.ops)?.total||0)}else{va=a[sortCol];vb=b[sortCol]}return sortDir==='asc'?va-vb:vb-va})}else{d.sort((a,b)=>b.total-a.total)}
+const mkTh=(label,key)=>{const isSorted=sortCol===key;const cls=isSorted?`sorted ${sortDir==='asc'?'srt-asc':'srt-desc'}`:'';return`<th class="${cls}" onclick="sortTable('${key}')">${label}<span class="srt"></span></th>`};
+$('tHead').innerHTML=mkTh('Propiedad','name')+mkTh('Fin','fin')+mkTh('Exp','exp')+mkTh('Total','total')+(pr?mkTh('ΔFin','dfin')+mkTh('ΔExp','dexp')+mkTh('ΔTotal','dtotal'):'')+'<th>Semáforo</th>';
+$('tBody').innerHTML=d.map(p=>{const s=(p.sem||getSem(p.fin,p.exp,p.total));const pp=pr?pr.find(x=>x.ops===p.ops):null;const isHL=highlightOps===p.ops;return`<tr onclick="openDrawer('${p.ops}')" style="${isHL?'background:var(--orange-l)':''}"><td><span class="rbg reg-${RMAP[p.region]}" style="margin-right:6px">${p.ops}</span>${p.name}</td><td class="mono">${p.fin.toFixed(1)}</td><td class="mono">${p.exp.toFixed(1)}</td><td class="mono" style="font-weight:900">${p.total.toFixed(1)}</td>${pp?`<td class="mono ${p.fin-pp.fin>=0?'g':'r'}">${fD(p.fin-pp.fin)}</td><td class="mono ${p.exp-pp.exp>=0?'g':'r'}">${fD(p.exp-pp.exp)}</td><td class="mono ${p.total-pp.total>=0?'g':'r'}" style="font-weight:800">${fD(p.total-pp.total)}</td>`:''}<td><span class="qbg ${semCl[s]}">${semL[s]}</span></td></tr>`}).join('');$('tblTitle').textContent='Ranking — '+(isMv?'Movimiento Q1':PL[m])+(cQ!=='all'?' · Filtro: '+semL[cQ]:'');$('pTitle').textContent='📊 Portfolio Scorecard — '+(isMv?'Movimiento Q1':PL[m])+(cQ!=='all'?' · '+semL[cQ]:'')}
+function sortTable(key){if(sortCol===key){sortDir=sortDir==='desc'?'asc':'desc'}else{sortCol=key;sortDir='desc'}updTable()}
+// MONTH TABS
+function buildTabs(){const tabs=[{m:'enero',l:'Ene'},{m:'febrero',l:'Feb'},{m:'marzo',l:'Mar'},{m:'q1',l:'Q1'},{m:'mov',l:'▸ Mov',cls:'mv'}];
+['mTabs','rTabs','pTabs'].forEach(id=>{const el=$(id);if(!el)return;el.innerHTML=tabs.filter(t=>id==='rTabs'?t.m!=='mov':true).map(t=>`<button class="tab-btn ${t.cls||''} ${t.m===cM&&!isMv?'active':t.m==='mov'&&isMv?'active':''}" onclick="setMonth('${t.m}','${id}')">${t.l}</button>`).join('')})}
+function setMonth(m,src){if(m==='mov'){isMv=true;mvAnimProg=1}else{isMv=false;cM=m}if($('topPeriod'))$('topPeriod').textContent=isMv?'MOVIMIENTO Q1':PL[cM].toUpperCase();if($('mvCtrl'))$('mvCtrl').style.display=isMv?'inline-flex':'none';if($('mvInfo'))$('mvInfo').style.display=isMv?'flex':'none';buildTabs();if(isMv){refresh();setTimeout(animateMovement,100)}else refresh()}
+function refresh(){renderChart();updKpis();buildSidebar();updTable();updRegion();updProps()}
+// REGION
+function setReg(r,el){cR=r;document.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');refresh()}
+function updRegion(){const m=cM==='mov'?'marzo':cM;const d=D[m];const regs=['col','mxca','pecys','mia'];
+$('rTopKpis').innerHTML=regs.map(r=>{const ps=d.filter(p=>p.region===r);const t=avg(ps,'total');return`<div class="kt" style="border-top-color:${COL[r]}"><div class="kl">${RN[r]}</div><div class="kv" style="color:${COL[r]}">${t.toFixed(1)}</div><div class="ks">${ps.length} props · ⭐${ps.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))==='tp').length} · 🔴${ps.filter(p=>(p.sem||getSem(p.fin,p.exp,p.total))==='ar').length}</div></div>`}).join('');
+$('regCards').innerHTML=regs.map(r=>{const ps=d.filter(p=>p.region===r).sort((a,b)=>b.total-a.total);
+// avgRatio: for compliance % (ebitdar, staff, food_cost) — filter out zeros and extreme outliers
+const avgRatio=(k)=>{const vs=ps.map(p=>{const kd=getKpiForMonth(m,p.ops);return kd?kd[k]:0}).filter(v=>v>0&&v<5);return vs.length?vs.reduce((a,b)=>a+b)/vs.length:0};
+// avgScore: for YTD scores (bk_ytd, hw_ytd) — filter zeros only (scores are 1-10)
+const avgScore=(k)=>{const vs=ps.map(p=>{const kd=getKpiForMonth(m,p.ops);return kd?kd[k]:0}).filter(v=>v>0);return vs.length?vs.reduce((a,b)=>a+b)/vs.length:0};
+return`<div class="reg-card" style="border-top:3px solid ${COL[r]}"><div class="rc-hdr"><h3><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COL[r]}"></span>${RN[r]}<span style="font-weight:400;font-size:11px;color:var(--gray);margin-left:4px">${ps.length} props</span></h3><div style="font-size:24px;font-weight:900;color:${COL[r]}">${avg(ps,'total').toFixed(1)}</div></div><div class="rc-body"><div class="rc-kgrid"><div class="rc-k"><div class="rkl">Fin Prom</div><div class="rkv ${avg(ps,'fin')>=6.5?'g':avg(ps,'fin')>=4?'a':'r'}">${avg(ps,'fin').toFixed(1)}</div></div><div class="rc-k"><div class="rkl">Exp Prom</div><div class="rkv ${avg(ps,'exp')>=6.5?'g':avg(ps,'exp')>=4?'a':'r'}">${avg(ps,'exp').toFixed(1)}</div></div><div class="rc-k"><div class="rkl">EBITDAR</div><div class="rkv ${avgRatio('ebitdar')>=1?'g':'r'}">${pct(avgRatio('ebitdar'))}</div></div><div class="rc-k"><div class="rkl">Staff %</div><div class="rkv ${avgRatio('staff')<=1.1?'g':'r'}">${pct(avgRatio('staff'))}</div></div><div class="rc-k"><div class="rkl">Rotación</div><div class="rkv ${avgScore('rotacion')<=0.1?'g':avgScore('rotacion')<=0.2?'a':'r'}">${(avgScore('rotacion')*100).toFixed(1)}%</div></div><div class="rc-k"><div class="rkl">Booking YTD</div><div class="rkv ${avgScore('bk_ytd')>=9?'g':'a'}">${avgScore('bk_ytd').toFixed(1)}</div></div><div class="rc-k"><div class="rkl">HW YTD</div><div class="rkv ${avgScore('hw_ytd')>=9?'g':'a'}">${avgScore('hw_ytd').toFixed(1)}</div></div><div class="rc-k"><div class="rkl">Revinate</div><div class="rkv ${avgScore('revinate')>=85?'g':'a'}">${avgScore('revinate').toFixed(0)}</div></div></div>${ps.map(p=>`<div class="rc-prop" onclick="openDrawer('${p.ops}')"><span class="rpn">${p.name}</span><div class="rpb"><div class="rpf" style="width:${p.total*10}%;background:${COL[r]}"></div></div><span class="rpv">${p.total.toFixed(1)}</span></div>`).join('')}</div></div>`}).join('')}
+// Q1 KPI CALCULATION — correct methodology per KPI type
+// Averageable (ratio mensual): ebitdar, ebitda, fb_rev, staff, food_cost
+// Last value (YTD/acumulado): rotacion, bk_ytd, hw_ytd, eval, revinate, staff_bk, staff_hw
+function getQ1Kpi(ops){
+const months=['enero','febrero','marzo'];
+const avgKeys=['ebitdar','ebitda','fb_rev','staff','food_cost'];
+const lastKeys=['rotacion','bk_ytd','hw_ytd','eval','revinate','staff_bk','staff_hw'];
+const result={};
+avgKeys.forEach(key=>{const vals=months.map(m=>K[m]&&K[m][ops]?K[m][ops][key]:0).filter(v=>v!==0&&v!==undefined);result[key]=vals.length?vals.reduce((a,b)=>a+b)/vals.length:0});
+lastKeys.forEach(key=>{result[key]=K.marzo[ops]?K.marzo[ops][key]:0});
+return result}
+function getKpiForMonth(m,ops){if(m==='q1')return getQ1Kpi(ops);return K[m]&&K[m][ops]?K[m][ops]:null}
+// PROPS TABLE
+let pSortCol=null,pSortDir='desc';
+function updProps(){const m=cM;let d=[...D[m]];
+if(pSortCol){d.sort((a,b)=>{const ka=getKpiForMonth(m,a.ops)||{},kb=getKpiForMonth(m,b.ops)||{};let va,vb;if(pSortCol==='name'){va=a.name;vb=b.name;return pSortDir==='asc'?va.localeCompare(vb):vb.localeCompare(va)}if(['ebitdar','ebitda','staff','food_cost','rotacion','bk_ytd','hw_ytd','eval'].includes(pSortCol)){va=ka[pSortCol]||0;vb=kb[pSortCol]||0}else{va=a[pSortCol]||0;vb=b[pSortCol]||0}return pSortDir==='asc'?va-vb:vb-va})}else{d.sort((a,b)=>b.total-a.total)}
+const mkH=(l,k)=>{const is=pSortCol===k;return`<th class="${is?'sorted '+(pSortDir==='asc'?'srt-asc':'srt-desc'):''}" onclick="sortProps('${k}')">${l}<span class="srt"></span></th>`};
+$('pHead').innerHTML=mkH('Propiedad','name')+mkH('Fin','fin')+mkH('Exp','exp')+mkH('Total','total')+mkH('EBITDAR','ebitdar')+mkH('EBITDA','ebitda')+mkH('Staff%','staff')+mkH('FoodCost','food_cost')+mkH('Rotación','rotacion')+mkH('BK YTD','bk_ytd')+mkH('HW YTD','hw_ytd')+mkH('Ev.Des','eval')+'<th>Semáforo</th>';
+$('pBody').innerHTML=d.map(p=>{const s=(p.sem||getSem(p.fin,p.exp,p.total));const k=getKpiForMonth(m,p.ops)||{};const isMia=p.ops==='MIA';return`<tr onclick="openDrawer('${p.ops}')"><td><span class="rbg reg-${RMAP[p.region]}" style="margin-right:4px">${p.ops}</span>${p.name}</td><td class="mono">${p.fin.toFixed(1)}</td><td class="mono">${p.exp.toFixed(1)}</td><td class="mono" style="font-weight:900">${p.total.toFixed(1)}</td><td class="mono ${(k.ebitdar||0)>=1?'g':'r'}">${k.ebitdar?pct(k.ebitdar):'—'}</td><td class="mono ${(k.ebitda||0)>=1?'g':'r'}">${k.ebitda?pct(k.ebitda):'—'}</td><td class="mono ${(k.staff||0)<=1.1?'g':'r'}">${k.staff?pct(k.staff):'—'}</td><td class="mono">${isMia?'N/A':k.food_cost?(k.food_cost*100).toFixed(1)+'%':'—'}</td><td class="mono ${(k.rotacion||0)<=0.1?'g':(k.rotacion||0)<=0.2?'a':'r'}">${((k.rotacion||0)*100).toFixed(1)}%</td><td class="mono">${k.bk_ytd||'—'}</td><td class="mono">${k.hw_ytd||'—'}</td><td class="mono">${k.eval||'—'}</td><td><span class="qbg ${semCl[s]}">${semL[s]}</span></td></tr>`}).join('')}
+function sortProps(k){if(pSortCol===k){pSortDir=pSortDir==='desc'?'asc':'desc'}else{pSortCol=k;pSortDir='desc'}updProps()}
+// TABS
+function goTab(id,el){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.mt').forEach(m=>{m.classList.remove('active');m.style.color='';m.style.fontWeight=''});$('tp-'+id).classList.add('active');if(el){el.classList.add('active')}else{document.querySelectorAll('.mt').forEach(m=>{if(m.textContent.toLowerCase().includes(id.substring(0,4)))m.classList.add('active')})}
+// Hide sidebar on cockpit (portfolio), show on others; toggle padding class
+const sb=$('sbTraditional');if(sb){sb.style.display=id==='portfolio'?'none':'flex'}
+const mc=$('mainContent');if(mc){if(id==='portfolio')mc.classList.add('cockpit-active');else mc.classList.remove('cockpit-active')}
+if(id==='portfolio')setTimeout(()=>renderChart(),50)}
+// ═══ PROPERTY DRAWER ═══
+function sparkSvg(vals,color,w=80,h=24){if(!vals||vals.length<2)return'';const mn=Math.min(...vals),mx=Math.max(...vals)||1;const rng=mx-mn||1;const pts=vals.map((v,i)=>`${(i/(vals.length-1))*w},${h-((v-mn)/rng)*h}`).join(' ');return`<svg width="${w}" height="${h}" style="display:block;margin-top:4px"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round"/>${vals.map((v,i)=>`<circle cx="${(i/(vals.length-1))*w}" cy="${h-((v-mn)/rng)*h}" r="${i===vals.length-1?3:2}" fill="${i===vals.length-1?color:'#ccc'}"/>`).join('')}</svg>`}
+function kpiBox(label,value,target,targetLabel,isInverted,sparkVals,sparkColor){
+const numV=typeof value==='number'?value:0;
+const numT=typeof target==='number'?target:0;
+const good=isInverted?(numV<=numT):(numV>=numT);
+const gap=isInverted?numT-numV:numV-numT;
+const gapPct=numT?((numV/numT-1)*100).toFixed(0):0;
+const col=good?'var(--ok)':Math.abs(gap)<numT*0.15?'var(--warn)':'var(--alert)';
+const barW=isInverted?Math.min((numT/(numV||1))*100,100):Math.min((numV/(numT||1))*100,100);
+const fmtV=typeof value==='string'?value:label.includes('Cost')||label.includes('Rotación')?(numV*100).toFixed(1)+'%':label.includes('YTD')||label.includes('Staff B')||label.includes('Staff H')||label.includes('Desempeño')?numV.toFixed(numV%1?1:0):label==='Revinate'?numV.toFixed(0):pct(numV);
+const fmtT=label.includes('Cost')||label.includes('Rotación')?(numT*100).toFixed(0)+'%':label.includes('YTD')||label.includes('Staff B')||label.includes('Staff H')||label.includes('Desempeño')?numT.toFixed(1):label==='Revinate'?numT.toFixed(0):pct(numT);
+return`<div class="pd-kpi" style="border-top-color:${col}"><div class="pd-kpi-l">${label}</div><div class="pd-kpi-v" style="color:${col}">${fmtV}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span style="font-size:9px;color:var(--gray)">Target: <b>${fmtT}</b></span><span style="font-size:9px;font-weight:700;color:${col}">${gap>=0?(isInverted?'':'+')+Math.abs(Number(gapPct))+'%':gapPct+'%'}</span></div><div class="pd-bar"><div class="pd-bar-fill" style="width:${Math.min(barW,100)}%;background:${col}"></div></div>${sparkVals?sparkSvg(sparkVals,col):''}</div>`}
+function openDrawer(ops){const m=cM==='q1'?'marzo':cM;const p=D[cM].find(x=>x.ops===ops)||D.marzo.find(x=>x.ops===ops);if(!p)return;const k=cM==='q1'?getQ1Kpi(ops):K[m]?K[m][ops]:null;const s=(p.sem||getSem(p.fin,p.exp,p.total));const isMia=ops==='MIA';
+document.querySelectorAll('.pr').forEach(x=>x.classList.remove('active'));const sb=document.querySelector(`.pr[data-pid="${ops}"]`);if(sb)sb.classList.add('active');
+$('pd-name').textContent=p.name+' ('+p.ops+')';
+$('pd-tags').innerHTML=`<span class="rbg reg-${RMAP[p.region]}">${RN[p.region]}</span><span class="qbg ${semCl[s]}">${semL[s]}</span>`;
+let h='';
+// ═══ INSIGHT ENGINE ═══ McKinsey/Hilton-style strategic insights
+const eMo=['enero','febrero','marzo'];
+const ke=K.enero[ops]||{},kf=K.febrero[ops]||{},km=K.marzo[ops]||{};
+const finVals=eMo.map(mo=>D[mo].find(x=>x.ops===ops)?.fin||0);
+const expVals=eMo.map(mo=>D[mo].find(x=>x.ops===ops)?.exp||0);
+const totVals=eMo.map(mo=>D[mo].find(x=>x.ops===ops)?.total||0);
+const pe=D.enero.find(x=>x.ops===ops)||{};
+const pf=D.febrero.find(x=>x.ops===ops)||{};
+// Generate strategic insight
+function genInsight(){
+const dTotQ1=p.total-pe.total;// Total movement across Q1 (Jan→Mar)
+const dTotMonth=p.total-pf.total;// Monthly change (Feb→Mar)
+const dFinQ1=p.fin-pe.fin;const dFinMonth=p.fin-pf.fin;
+const dExpQ1=p.exp-pe.exp;const dExpMonth=p.exp-pf.exp;
+
+// Analyze each KPI: improved, stable, deteriorated across Q1
+const finKpis=[];
+if(!isMia){
+finKpis.push({k:'EBITDAR',e:ke.ebitdar,f:kf.ebitdar,m:km.ebitdar,tgt:1,inv:false,unit:'pp',fmt:v=>pct(v)});
+finKpis.push({k:'EBITDA',e:ke.ebitda,f:kf.ebitda,m:km.ebitda,tgt:1,inv:false,unit:'pp',fmt:v=>pct(v)});
+finKpis.push({k:'F&B Rev',e:ke.fb_rev,f:kf.fb_rev,m:km.fb_rev,tgt:1,inv:false,unit:'pp',fmt:v=>pct(v)});
+finKpis.push({k:'Staff Cost',e:ke.staff,f:kf.staff,m:km.staff,tgt:1.05,inv:true,unit:'pp',fmt:v=>pct(v)});
+finKpis.push({k:'Food Cost',e:ke.food_cost,f:kf.food_cost,m:km.food_cost,tgt:0.34,inv:true,unit:'pp',fmt:v=>(v*100).toFixed(0)+'%'});
+}else{
+finKpis.push({k:'EBITDAR',e:ke.ebitdar,f:kf.ebitdar,m:km.ebitdar,tgt:1,inv:false,unit:'pp',fmt:v=>pct(v)});
+finKpis.push({k:'EBITDA',e:ke.ebitda,f:kf.ebitda,m:km.ebitda,tgt:1,inv:false,unit:'pp',fmt:v=>pct(v)});
+}
+const expKpis=[
+{k:'Rotación',e:ke.rotacion,f:kf.rotacion,m:km.rotacion,tgt:0.10,inv:true,fmt:v=>(v*100).toFixed(1)+'%'},
+{k:'Booking YTD',e:ke.bk_ytd,f:kf.bk_ytd,m:km.bk_ytd,tgt:9.0,inv:false,fmt:v=>v.toFixed(1)},
+{k:'Hostelworld YTD',e:ke.hw_ytd,f:kf.hw_ytd,m:km.hw_ytd,tgt:9.0,inv:false,fmt:v=>v.toFixed(1)},
+{k:'Revinate',e:ke.revinate,f:kf.revinate,m:km.revinate,tgt:85,inv:false,fmt:v=>v?v.toFixed(0):'—'},
+];
+
+// Categorize each KPI's trajectory
+function classify(kpi){
+const delta=kpi.inv?kpi.e-kpi.m:kpi.m-kpi.e;// positive delta = improvement
+const rel=kpi.e?Math.abs(delta)/Math.abs(kpi.e):Math.abs(delta);
+if(kpi.m===0||kpi.m===undefined)return{status:'none'};
+if(rel<0.05)return{status:'stable',delta};
+return{status:delta>0?'improved':'deteriorated',delta,rel};
+}
+const fClass=finKpis.map(k=>({...k,...classify(k)}));
+const eClass=expKpis.map(k=>({...k,...classify(k)}));
+
+// Find best improver and worst deteriorator (financial)
+const improvers=fClass.filter(x=>x.status==='improved').sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+const deteriorators=fClass.filter(x=>x.status==='deteriorated').sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+const stable=fClass.filter(x=>x.status==='stable');
+
+// Experience
+const expImprovers=eClass.filter(x=>x.status==='improved').sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+const expDeteriorators=eClass.filter(x=>x.status==='deteriorated').sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+
+// Biggest gap vs target (current state)
+const allGaps=[...fClass,...eClass].filter(k=>k.m!==0&&k.m!==undefined).map(k=>{
+const miss=k.inv?(k.m-k.tgt):(k.tgt-k.m);// positive miss = under target
+return{...k,miss,pct:k.tgt?Math.abs(miss)/Math.abs(k.tgt)*100:0}
+}).filter(k=>k.miss>0).sort((a,b)=>b.pct-a.pct);
+
+// Build McKinsey-style narrative
+let parts=[];let iColor='';let iIcon='';
+
+// Opening: Q1 trajectory summary
+if(dTotQ1>=1){iIcon='📈';iColor='var(--ok)';parts.push(`<b>Qué nos mueve:</b> Score total subió ${fD(dTotQ1)} pts en Q1 (de ${pe.total.toFixed(1)} a ${p.total.toFixed(1)}).`)}
+else if(dTotQ1<=-1){iIcon='📉';iColor='var(--alert)';parts.push(`<b>Qué nos mueve:</b> Score total cayó ${dTotQ1.toFixed(1)} pts en Q1 (de ${pe.total.toFixed(1)} a ${p.total.toFixed(1)}).`)}
+else if((p.sem||getSem(p.fin,p.exp,p.total))==='tp'){iIcon='⭐';iColor='var(--ok)';parts.push(`<b>Qué nos mueve:</b> Propiedad consistente en Top Performer todo Q1 (score ${p.total.toFixed(1)}).`)}
+else if((p.sem||getSem(p.fin,p.exp,p.total))==='ar'){iIcon='🔴';iColor='var(--alert)';parts.push(`<b>Qué nos mueve:</b> Se mantiene en At Risk todo Q1 (score ${p.total.toFixed(1)}).`)}
+else{iIcon='⚠️';iColor='var(--warn)';parts.push(`<b>Qué nos mueve:</b> Score estable en ${p.total.toFixed(1)} durante Q1.`)}
+
+// What improved
+if(improvers.length>0||expImprovers.length>0){
+const topImp=improvers[0];const topExpImp=expImprovers[0];
+let imp=[];
+if(topImp)imp.push(`${topImp.k} (${topImp.fmt(topImp.e)}→${topImp.fmt(topImp.m)})`);
+if(topExpImp)imp.push(`${topExpImp.k} (${topExpImp.fmt(topExpImp.e)}→${topExpImp.fmt(topExpImp.m)})`);
+if(imp.length)parts.push(`<b>Qué mejoró:</b> ${imp.join(', ')}.`);
+}
+
+// What stayed stable
+if(stable.length>0){
+const stableOK=stable.filter(k=>(k.inv?k.m<=k.tgt:k.m>=k.tgt));
+const stableBad=stable.filter(k=>(k.inv?k.m>k.tgt:k.m<k.tgt));
+if(stableOK.length>0)parts.push(`<b>Qué se mantiene:</b> ${stableOK.slice(0,2).map(k=>`${k.k} en ${k.fmt(k.m)}`).join(', ')}${stableOK.length>2?' y otros':''} sostenidos sobre target.`);
+else if(stableBad.length>0)parts.push(`<b>Qué se mantiene:</b> ${stableBad[0].k} en ${stableBad[0].fmt(stableBad[0].m)}, sin cambio vs Enero.`);
+}
+
+// What's deteriorating / still below
+if(deteriorators.length>0||expDeteriorators.length>0){
+const topDet=deteriorators[0];const topExpDet=expDeteriorators[0];
+let det=[];
+if(topDet)det.push(`${topDet.k} (${topDet.fmt(topDet.e)}→${topDet.fmt(topDet.m)})`);
+if(topExpDet)det.push(`${topExpDet.k} (${topExpDet.fmt(topExpDet.e)}→${topExpDet.fmt(topExpDet.m)})`);
+if(det.length)parts.push(`<b>Sigue a la baja:</b> ${det.join(', ')}.`);
+}else if(allGaps.length>0){
+// No deterioration but still gap vs target
+const topGap=allGaps[0];
+parts.push(`<b>Gap persistente:</b> ${topGap.k} en ${topGap.fmt(topGap.m)} (target ${topGap.fmt(topGap.tgt)}, ${topGap.pct.toFixed(0)}% de desvío).`);
+}
+
+return{text:parts.join(' '),color:iColor,icon:iIcon};
+}
+const ins=genInsight();
+
+// Score cards with sparklines
+h+=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+<div class="pd-kpi" style="border-top-color:var(--orange)"><div class="pd-kpi-l">Financial Score</div><div class="pd-kpi-v o">${p.fin.toFixed(1)}<span style="font-size:11px;opacity:.5"> / 10</span></div><div style="font-size:10px;margin-top:3px;color:${p.fin-pf.fin>=0?'var(--ok)':'var(--alert)'};font-weight:600">${fD(p.fin-pf.fin)} vs Feb</div>${sparkSvg(finVals,'#F04B24')}</div>
+<div class="pd-kpi" style="border-top-color:var(--co)"><div class="pd-kpi-l">Experience Score</div><div class="pd-kpi-v" style="color:var(--co)">${p.exp.toFixed(1)}<span style="font-size:11px;opacity:.5"> / 10</span></div><div style="font-size:10px;margin-top:3px;color:${p.exp-pf.exp>=0?'var(--ok)':'var(--alert)'};font-weight:600">${fD(p.exp-pf.exp)} vs Feb</div>${sparkSvg(expVals,'#1565C0')}</div>
+<div class="pd-kpi" style="border-top-color:var(--black)"><div class="pd-kpi-l">Total Score</div><div class="pd-kpi-v">${p.total.toFixed(1)}<span style="font-size:11px;opacity:.5"> / 10</span></div><div style="font-size:10px;margin-top:3px;color:${p.total-pf.total>=0?'var(--ok)':'var(--alert)'};font-weight:600">${fD(p.total-pf.total)} vs Feb</div>${sparkSvg(totVals,'#333')}</div></div>`;
+// INSIGHT BOX
+h+=`<div style="background:${ins.color==='var(--ok)'?'var(--ok-l)':ins.color==='var(--alert)'?'var(--alert-l)':'var(--warn-l)'};border-left:4px solid ${ins.color};border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:16px;display:flex;align-items:flex-start;gap:12px">
+<span style="font-size:22px;flex-shrink:0;line-height:1">${ins.icon}</span>
+<div style="flex:1"><div style="font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${ins.color};margin-bottom:6px">📊 Análisis Estratégico Q1 · Junta Directiva</div>
+<div style="font-size:12px;color:var(--gray-d);line-height:1.65">${ins.text}</div></div></div>`;
+// MINI SCATTER — Q1 Movement
+h+=`<div class="pd-section-t">📍 Trayectoria Q1 — Ene → Feb → Mar</div>`;
+h+=`<div class="mini-scatter"><canvas id="miniChart"></canvas></div>`;
+h+=`<div style="display:flex;gap:12px;justify-content:center;margin-bottom:12px;font-size:10px;color:var(--gray)"><span>● <span style="color:#ccc">Ene</span></span><span>● <span style="color:#999">Feb</span></span><span style="color:var(--orange)">● <b>Mar</b></span></div>`;
+if(k){
+// Get sparkline data for each KPI
+const gSpark=(key)=>eMo.map(mo=>K[mo]&&K[mo][ops]?K[mo][ops][key]:0);
+h+=`<div class="pd-section-t">💰 Financial KPIs <span style="font-weight:400;font-size:9px;color:#aaa">vs Target · Sparkline Ene→Mar</span></div>`;
+h+=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">`;
+if(!isMia)h+=kpiBox('EBITDAR',k.ebitdar,1,'≥100%',false,gSpark('ebitdar'));
+if(!isMia)h+=kpiBox('EBITDA',k.ebitda,1,'≥100%',false,gSpark('ebitda'));
+if(!isMia)h+=kpiBox('F&B Rev',k.fb_rev,1,'≥100%',false,gSpark('fb_rev'));
+h+=kpiBox('Staff %',k.staff,1.05,'≤105%',true,gSpark('staff'));
+if(!isMia)h+=kpiBox('Food Cost',k.food_cost,0.34,'≤34%',true,gSpark('food_cost'));
+if(isMia){h+=kpiBox('EBITDAR',k.ebitdar,1,'≥100%',false,gSpark('ebitdar'));h+=kpiBox('EBITDA',k.ebitda,1,'≥100%',false,gSpark('ebitda'))}
+h+=`</div>`;
+h+=`<div class="pd-section-t">⭐ Experience KPIs <span style="font-weight:400;font-size:9px;color:#aaa">vs Target · Sparkline Ene→Mar</span></div>`;
+h+=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">`;
+h+=kpiBox('Rotación',k.rotacion,0.10,'≤10%',true,gSpark('rotacion'));
+h+=kpiBox('Booking YTD',k.bk_ytd,9.0,'≥9.0',false,gSpark('bk_ytd'));
+h+=kpiBox('HW YTD',k.hw_ytd,9.0,'≥9.0',false,gSpark('hw_ytd'));
+h+=kpiBox('Ev. Desempeño',k.eval,4.5,'≥4.5',false,gSpark('eval'));
+h+=kpiBox('Revinate',k.revinate,85,'≥85',false,gSpark('revinate'));
+h+=kpiBox('Staff BK',k.staff_bk,9.5,'≥9.5',false,gSpark('staff_bk'));
+h+=kpiBox('Staff HW',k.staff_hw,9.5,'≥9.5',false,gSpark('staff_hw'));
+h+=`</div>`;
+// Trend table
+h+=`<div class="pd-section-t">📈 Tendencia Ene → Feb → Mar</div>`;
+h+=`<div style="overflow-x:auto"><table class="dt" style="font-size:10px"><thead><tr><th>KPI</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Target</th><th></th></tr></thead><tbody>`;
+const tKpis=[['EBITDAR','ebitdar',pct,'≥100%'],['EBITDA','ebitda',pct,'≥100%'],['Staff%','staff',pct,'≤105%'],['Food Cost','food_cost',v=>(v*100).toFixed(1)+'%','≤34%'],['Rotación','rotacion',v=>(v*100).toFixed(1)+'%','≤10%'],['BK YTD','bk_ytd',v=>v.toFixed(1),'≥9.0'],['HW YTD','hw_ytd',v=>v.toFixed(1),'≥9.0'],['Ev.Des','eval',v=>v?v.toFixed(2):'—','≥4.5'],['Revinate','revinate',v=>v||'—','≥85'],['Staff BK','staff_bk',v=>v.toFixed(1),'≥9.5'],['Staff HW','staff_hw',v=>v.toFixed(1),'≥9.5']];
+tKpis.forEach(([l,key,f,tgt])=>{if(isMia&&(key==='fb_rev'||key==='food_cost'))return;const e=K.enero[ops]?K.enero[ops][key]:0;const fb=K.febrero[ops]?K.febrero[ops][key]:0;const mr=K.marzo[ops]?K.marzo[ops][key]:0;const up=mr>=e;h+=`<tr><td style="font-weight:600">${l}</td><td class="mono">${f(e)}</td><td class="mono">${f(fb)}</td><td class="mono" style="font-weight:700">${f(mr)}</td><td style="font-size:9px;color:var(--gray)">${tgt}</td><td style="color:${up?'var(--ok)':'var(--alert)'}; font-weight:700">${up?'↑':'↓'}</td></tr>`});
+h+=`</tbody></table></div>`;
+}
+$('pd-body').innerHTML=h;
+$('prop-drawer').classList.add('open');$('pd-overlay').classList.add('open');
+setTimeout(()=>drawMiniScatter(ops),50);
+}
+function closeDrawer(){$('prop-drawer').classList.remove('open');$('pd-overlay').classList.remove('open');document.querySelectorAll('.pr').forEach(x=>x.classList.remove('active'))}
+// MINI SCATTER with animated Q1 movement
+function drawMiniScatter(ops){const c=document.getElementById('miniChart');if(!c)return;const box=c.parentElement.getBoundingClientRect();c.width=box.width*2;c.height=box.height*2;const ctx2=c.getContext('2d');ctx2.scale(2,2);c.style.width=box.width+'px';c.style.height=box.height+'px';const w=box.width,h=box.height;const pad={l:30,r:15,t:15,b:25};
+const tx=v=>pad.l+(v/10.8)*(w-pad.l-pad.r);const ty=v=>h-pad.b-(v/10.8)*(h-pad.t-pad.b);
+const months=['enero','febrero','marzo'];
+const allPts=months.map(m=>{const p=D[m].find(x=>x.ops===ops);return p?{fin:p.fin,exp:p.exp,total:p.total}:null}).filter(Boolean);
+let animProg=0;const animStart=performance.now();const dur=1500;
+function drawFrame(now){
+const elapsed=now-animStart;animProg=Math.min(elapsed/dur,1);
+const ease=1-Math.pow(1-animProg,3);
+ctx2.clearRect(0,0,w*2,h*2);ctx2.save();ctx2.scale(1,1);
+// Grid
+ctx2.strokeStyle='#E8E7E4';ctx2.lineWidth=.5;
+for(let i=0;i<=10;i+=2){ctx2.beginPath();ctx2.moveTo(tx(i),pad.t);ctx2.lineTo(tx(i),h-pad.b);ctx2.stroke();ctx2.beginPath();ctx2.moveTo(pad.l,ty(i));ctx2.lineTo(w-pad.r,ty(i));ctx2.stroke();ctx2.fillStyle='#bbb';ctx2.font='500 8px DM Sans';ctx2.textAlign='center';ctx2.fillText(i,tx(i),h-pad.b+10);ctx2.textAlign='right';ctx2.fillText(i,pad.l-4,ty(i)+3)}
+// Quadrant labels
+ctx2.fillStyle='rgba(26,158,110,.12)';ctx2.font='600 7px DM Sans';ctx2.textAlign='right';ctx2.fillText('⭐ TOP',w-pad.r-2,pad.t+10);
+ctx2.fillStyle='rgba(192,57,43,.12)';ctx2.textAlign='left';ctx2.fillText('TURNAROUND',pad.l+2,h-pad.b-4);
+// Threshold
+ctx2.setLineDash([4,3]);ctx2.strokeStyle='rgba(240,75,36,.2)';ctx2.lineWidth=1;ctx2.beginPath();ctx2.moveTo(tx(6.5),pad.t);ctx2.lineTo(tx(6.5),h-pad.b);ctx2.stroke();ctx2.beginPath();ctx2.moveTo(pad.l,ty(6.5));ctx2.lineTo(w-pad.r,ty(6.5));ctx2.stroke();ctx2.setLineDash([]);
+// Animated path
+const drawCount=ease<0.33?1:ease<0.66?2:3;
+const pts=allPts.slice(0,drawCount).map(p=>({x:tx(p.fin),y:ty(p.exp)}));
+// If animating between points, interpolate last one
+if(drawCount>=2&&ease<0.66){const t=(ease-0.33)/0.33;const prev=allPts[0];const cur=allPts[1];const ix=tx(prev.fin)+(tx(cur.fin)-tx(prev.fin))*t;const iy=ty(prev.exp)+(ty(cur.exp)-ty(prev.exp))*t;pts[pts.length-1]={x:ix,y:iy}}
+if(drawCount>=3&&ease>=0.66){const t=(ease-0.66)/0.34;const prev=allPts[1];const cur=allPts[2];const ix=tx(prev.fin)+(tx(cur.fin)-tx(prev.fin))*t;const iy=ty(prev.exp)+(ty(cur.exp)-ty(prev.exp))*t;pts[pts.length-1]={x:ix,y:iy}}
+// Draw trail
+if(pts.length>1){ctx2.setLineDash([4,3]);ctx2.strokeStyle='#F04B24';ctx2.globalAlpha=.35;ctx2.lineWidth=2;ctx2.beginPath();ctx2.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++){ctx2.lineTo(pts[i].x,pts[i].y)}ctx2.stroke();ctx2.setLineDash([]);ctx2.globalAlpha=1;
+// Arrow on last segment
+if(pts.length>=2){const lp=pts[pts.length-2],cp=pts[pts.length-1];const angle=Math.atan2(cp.y-lp.y,cp.x-lp.x);const as=8;ctx2.fillStyle='#F04B24';ctx2.globalAlpha=.5;ctx2.beginPath();ctx2.moveTo(cp.x,cp.y);ctx2.lineTo(cp.x-as*Math.cos(angle-.4),cp.y-as*Math.sin(angle-.4));ctx2.lineTo(cp.x-as*Math.cos(angle+.4),cp.y-as*Math.sin(angle+.4));ctx2.closePath();ctx2.fill();ctx2.globalAlpha=1}}
+// Draw points
+const labels=['ENE','FEB','MAR'];const sizes=[5,7,10];const colors=['#ccc','#999','#F04B24'];
+for(let i=0;i<Math.min(drawCount,pts.length);i++){const alpha=i<drawCount-1?1:(i===0?1:ease);ctx2.beginPath();ctx2.arc(pts[i].x,pts[i].y,sizes[i],0,Math.PI*2);ctx2.fillStyle=colors[i];ctx2.globalAlpha=i===pts.length-1?.9:.5;ctx2.fill();ctx2.globalAlpha=1;ctx2.strokeStyle='#fff';ctx2.lineWidth=1.5;ctx2.stroke();
+// Label
+const p=allPts[i];if(p){ctx2.fillStyle=i===Math.min(drawCount,3)-1?'#F04B24':'#999';ctx2.font=`${i===2?'700':'500'} ${i===2?'10':'8'}px DM Sans`;ctx2.textAlign='left';ctx2.fillText(labels[i]+' '+p.total.toFixed(1),pts[i].x+sizes[i]+4,pts[i].y+3)}}
+ctx2.restore();
+if(animProg<1)requestAnimationFrame(drawFrame);
+}
+requestAnimationFrame(drawFrame);
+}
+// INIT
+window.addEventListener('resize',()=>{if($('tp-portfolio').classList.contains('active'))renderChart()});
+$('mvTr').addEventListener('change',()=>{if(isMv){updKpis();animateMovement();updTable()}});
+buildTabs();if($('mainContent'))$('mainContent').classList.add('cockpit-active');refresh();
+</script>
+</body>
+</html>
